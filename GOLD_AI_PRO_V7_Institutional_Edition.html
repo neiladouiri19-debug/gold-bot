@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<title>GOLD AI PRO V7 · Institutional Edition · XAUUSDm</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#08111f;
+  --panel:#111e31;
+  --panel2:#0b1728;
+  --line:#263b56;
+  --muted:#9aacc3;
+  --text:#f2f6fc;
+  --gold:#f4c96b;
+  --green:#31d69a;
+  --red:#ff7182;
+  --blue:#8ebcff;
+  --amber:#ffba5a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:16px 13px 40px;
+  background:radial-gradient(ellipse at top,#172943 0,#08111f 55%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+main{max-width:680px;margin:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:900;letter-spacing:.3px}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.tag{font-size:11px;border:1px solid #39604f;color:var(--green);border-radius:30px;padding:6px 11px;white-space:nowrap;font-weight:700}
+.card{
+  background:linear-gradient(145deg,#14233a,#0f1a2b);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:16px;
+  margin:11px 0;
+  box-shadow:0 10px 25px #0003;
+}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.2px}
+.price{font-size:36px;font-weight:900;letter-spacing:-1px;margin:4px 0;direction:ltr;text-align:right}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.dot.ok{background:var(--green)}
+.dot.bad{background:var(--red)}
+.signal-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.signal{font-size:34px;font-weight:950;margin:4px 0}
+.wait{color:var(--gold)}
+.buy{color:var(--green)}
+.sell{color:var(--red)}
+.regime{
+  font-size:11px;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:20px;
+  border:1px solid #3b5574;
+  background:#0e1c30;
+  color:var(--blue);
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:500px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{
+  background:var(--panel2);
+  border:1px solid #263a54;
+  border-radius:12px;
+  padding:10px 11px;
+  min-width:0;
+}
+.metric b{
+  display:block;
+  font-size:15px;
+  margin-top:5px;
+  direction:ltr;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+.metric.highlight{border-color:#534424;background:#1a1814}
+.bar{height:9px;background:#26374e;border-radius:20px;overflow:hidden;margin:9px 0}
+.bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.bar span.buy{background:var(--green)}
+.bar span.sell{background:var(--red)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{
+  width:100%;
+  border:1px solid #3b5574;
+  background:#203550;
+  color:#fff;
+  border-radius:11px;
+  padding:11px 12px;
+  font-size:13px;
+  font-weight:750;
+  margin-top:9px;
+  cursor:pointer;
+}
+button.secondary{background:#101d30}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,textarea{
+  width:100%;
+  margin-top:7px;
+  background:#081525;
+  color:#fff;
+  border:1px solid #39516d;
+  border-radius:8px;
+  padding:9px 10px;
+  font-size:15px;
+  font-family:inherit;
+}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;min-height:92px}
+.pill{
+  display:inline-block;
+  border:1px solid #344c68;
+  border-radius:20px;
+  padding:3px 9px;
+  font-size:11px;
+  color:var(--blue);
+  margin:3px 2px;
+}
+.pill.ok{border-color:#2e6b52;color:var(--green)}
+.pill.warn{border-color:#705528;color:var(--amber)}
+.pill.bad{border-color:#73343d;color:var(--red)}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.amber{color:var(--amber)}
+ul{padding-right:19px;margin:8px 0}
+li{margin:5px 0}
+.breakdown{margin-top:10px;border-top:1px solid #243750;padding-top:8px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed #213248;font-size:12px}
+.brow:last-child{border:0}
+.brow .pts{font-weight:800;direction:ltr;white-space:nowrap}
+.blocker-box{margin-top:9px;padding:9px 11px;border-radius:10px;border:1px solid #6b3d42;background:#241418;font-size:12px;color:#ffd0d6;line-height:1.65}
+.warn-box{margin-top:9px;padding:9px 11px;border-radius:10px;border:1px solid #66502b;background:#211d16;font-size:12px;color:#ffe2a6;line-height:1.65}
+.history{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #26374e;padding:9px 0;font-size:12px}
+.history:last-child{border:0}
+.tfup{color:var(--green)!important}
+.tfdn{color:var(--red)!important}
+.tfneutral{color:var(--gold)!important}
+.foot{text-align:center;color:#7488a2;font-size:11px;margin:18px 0}
+.warn{border-color:#66502b;background:#211d16}
+.small{font-size:11px;color:var(--muted);line-height:1.6}
+details summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--blue)}
+.cap-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <div class="brand">🟡 GOLD AI PRO V7 · INSTITUTIONAL EDITION</div>
+      <div class="sub">Exness · XAUUSDm · SMC / ICT / Price Action · Multi-Timeframe · Signal Only</div>
+    </div>
+    <span class="tag">SIGNAL ONLY</span>
+  </header>
+
+  <!-- Feed & Spot -->
+  <section class="card">
+    <div class="eyebrow">سعر الذهب Spot · مرجع خارجي بالدولار / أونصة · رمز MT5: XAUUSDm</div>
+    <div class="price" id="price">—</div>
+    <div class="muted" id="updated">لم يتم جلب السعر بعد</div>
+    <div class="status"><i class="dot" id="dot"></i><span id="feed">في انتظار بيانات السوق</span></div>
+    <div class="muted" id="sourceCompare" style="margin-top:7px">مصادر الأسعار: في انتظار التحقق…</div>
+    <div class="cap-row" id="capabilities"></div>
+    <div class="btnrow">
+      <button id="refresh" onclick="refreshAll()">تحديث التحليل</button>
+      <button class="secondary" id="notify" onclick="enableAlerts()">تفعيل التنبيهات</button>
+    </div>
+    <details style="margin-top:12px">
+      <summary>استيراد شموع OHLC يدوياً (اختياري · MT5 JSON / CSV)</summary>
+      <div class="muted" style="margin-top:6px">
+        المصادر العامة أحياناً ترسل Close فقط أو بدون Volume. الصق بيانات شموع حقيقية (JSON array أو CSV بصيغة <code>time,open,high,low,close,volume</code>) لتفعيل تحليل OHLC/FVG/OB/VWAP الكامل.
+      </div>
+      <textarea id="manualOhlc" placeholder='[{"t":1766380800,"o":2650.1,"h":2652.4,"l":2649.2,"c":2651.8,"v":120}]'></textarea>
+      <div class="btnrow">
+        <button class="secondary" onclick="applyManualOhlc()">تحليل البيانات اليدوية</button>
+        <button class="secondary" onclick="clearManualOhlc()">العودة للمصادر المباشرة</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- Decision & Confidence -->
+  <section class="card">
+    <div class="eyebrow">القرار الحالي</div>
+    <div class="signal-row">
+      <div id="signal" class="signal wait">NO DATA</div>
+      <span id="regime" class="regime">UNCLEAR</span>
+    </div>
+    <div class="muted" id="why">البوت يلتزم بالحياد (WAIT) عند نقص البيانات أو غياب التوافق الهيكلي؛ لا يصدر إشارة اعتماداً على المؤشرات وحدها.</div>
+    <div class="bar"><span id="scorebar"></span></div>
+    <div class="muted" id="score">درجة توافق الأدلة: — / 100 (ليست نسبة ربح مضمونة)</div>
+    <div id="tags"></div>
+    <div id="blockers"></div>
+    <div id="warnings"></div>
+    <div class="breakdown" id="breakdown"></div>
+    <button class="secondary" id="copySignal" onclick="copySignalText()" style="margin-top:10px">نسخ ملخص الإشارة</button>
+  </section>
+
+  <!-- Trade Levels -->
+  <section class="card">
+    <div class="eyebrow" style="margin-bottom:10px">مستويات الصفقة — مرجعية وليست أسعار تنفيذ MT5</div>
+    <div class="grid">
+      <div class="metric"><span class="eyebrow">ENTRY (SPOT / CLOSE)</span><b id="entry">—</b></div>
+      <div class="metric"><span class="eyebrow">STOP LOSS (STRUCTURAL)</span><b id="sl">—</b></div>
+      <div class="metric"><span class="eyebrow">TAKE PROFIT 1</span><b id="tp1">—</b></div>
+      <div class="metric"><span class="eyebrow">TAKE PROFIT 2</span><b id="tp2">—</b></div>
+      <div class="metric"><span class="eyebrow">TAKE PROFIT 3</span><b id="tp3">—</b></div>
+      <div class="metric"><span class="eyebrow">RISK DISTANCE</span><b id="risk">—</b></div>
+      <div class="metric"><span class="eyebrow">NET R:R TO TP1 (AFTER SPREAD)</span><b id="rr1">—</b></div>
+      <div class="metric"><span class="eyebrow">NET R:R TP2 / TP3</span><b id="rr23">—</b></div>
+    </div>
+    <p class="muted" id="levelsNote" style="margin-top:9px">قارن ENTRY مع سعر XAUUSDm والسبريد في Exness قبل أي قرار.</p>
+  </section>
+
+  <!-- Multi-Timeframe -->
+  <section class="card">
+    <b>تحليل متعدد الأطر الزمنية · MTF (H4 / H1 / M15 / M5)</b>
+    <div class="grid" style="margin-top:10px">
+      <div class="metric"><span class="eyebrow">H4 · OVERALL TREND</span><b id="tf4">—</b><div class="small" id="tf4s">—</div></div>
+      <div class="metric"><span class="eyebrow">H1 · MARKET STRUCTURE</span><b id="tf1">—</b><div class="small" id="tf1s">—</div></div>
+      <div class="metric"><span class="eyebrow">M15 · LIQUIDITY &amp; SETUP</span><b id="tf15">—</b><div class="small" id="tf15s">—</div></div>
+      <div class="metric"><span class="eyebrow">M5 · ENTRY TRIGGER</span><b id="tf5">—</b><div class="small" id="tf5s">—</div></div>
+    </div>
+    <div class="muted" id="mtfNote" style="margin-top:9px">في انتظار بيانات كافية لبناء الأطر الزمنية.</div>
+  </section>
+
+  <!-- SMC / ICT / Price Action -->
+  <section class="card">
+    <b>هيكل السوق · SMC / ICT / Price Action</b>
+    <div class="grid" style="margin-top:10px">
+      <div class="metric"><span class="eyebrow">MARKET STRUCTURE</span><b id="structureStatus">—</b></div>
+      <div class="metric"><span class="eyebrow">LIQUIDITY SWEEP</span><b id="sweepStatus">—</b></div>
+      <div class="metric"><span class="eyebrow">SWING HIGH / EQH</span><b id="swingHigh">—</b></div>
+      <div class="metric"><span class="eyebrow">SWING LOW / EQL</span><b id="swingLow">—</b></div>
+      <div class="metric"><span class="eyebrow">FVG (UNMITIGATED)</span><b id="fvgStatus">—</b></div>
+      <div class="metric"><span class="eyebrow">ORDER BLOCK (OB)</span><b id="obStatus">—</b></div>
+      <div class="metric"><span class="eyebrow">PREMIUM / DISCOUNT &amp; OTE</span><b id="pdStatus">—</b></div>
+      <div class="metric"><span class="eyebrow">DISPLACEMENT &amp; PA</span><b id="paStatus">—</b></div>
+    </div>
+    <div class="muted" id="zoneNote" style="margin-top:9px">المستويات تعتمد على جودة بيانات المصدر المتاحة (OHLC مقابل Close-only).</div>
+  </section>
+
+  <!-- Supporting Indicators -->
+  <section class="card">
+    <b>المؤشرات المساعدة فقط (لا تصنع إشارة وحدها)</b>
+    <div class="grid3" style="margin-top:10px">
+      <div class="metric"><span class="eyebrow">EMA 50</span><b id="indEma50">—</b></div>
+      <div class="metric"><span class="eyebrow">EMA 200</span><b id="indEma200">—</b></div>
+      <div class="metric"><span class="eyebrow">RSI 14 (WILDER)</span><b id="indRsi">—</b></div>
+      <div class="metric"><span class="eyebrow">VWAP (SESSION)</span><b id="indVwap">—</b></div>
+      <div class="metric"><span class="eyebrow">ATR 14</span><b id="indAtr">—</b></div>
+      <div class="metric"><span class="eyebrow">VOLATILITY RATIO</span><b id="indVolRatio">—</b></div>
+    </div>
+    <div class="muted" id="indNote" style="margin-top:8px">المؤشرات تُستخدم فقط لتأكيد الهيكل والزخم واكتشاف التقلبات الخطرة.</div>
+  </section>
+
+  <!-- Account & Risk Management -->
+  <section class="card">
+    <b>ملف حساب MT5 وإدارة المخاطر</b>
+    <div class="muted" style="margin:7px 0 10px">
+      الإعدادات تُحفظ محلياً على جهازك فقط. هذا ليس تسجيل دخول ولا يتصل مباشرة بـ MT5. تأكد من مطابقة Contract Size وMin/Max Lot وStep من Specification داخل وسيطك قبل الاعتماد على حجم اللوت.
+    </div>
+    <div class="grid">
+      <label class="metric"><span class="eyebrow">ACCOUNT LOGIN · رقم الحساب فقط</span><input id="accountLogin" inputmode="numeric" autocomplete="off" placeholder="رقم حساب MT5"></label>
+      <label class="metric"><span class="eyebrow">BROKER</span><input id="brokerName" autocomplete="off" placeholder="Exness"></label>
+      <label class="metric" style="grid-column:1/-1"><span class="eyebrow">MT5 SERVER</span><input id="brokerServer" autocomplete="off" placeholder="Exness-MT5Trial16"></label>
+      <label class="metric"><span class="eyebrow">ACCOUNT BALANCE · USD</span><input id="accountBalance" inputmode="decimal" type="number" min="1" step="0.01" placeholder="أدخل رصيدك الفعلي"></label>
+      <label class="metric"><span class="eyebrow">LEVERAGE (1:X)</span><input id="leverage" inputmode="numeric" type="number" min="1" step="1" placeholder="100"></label>
+      <label class="metric"><span class="eyebrow">CONTRACT SIZE · OZ/LOT</span><input id="contractSize" inputmode="decimal" type="number" min="0.01" step="0.01" placeholder="100"></label>
+      <label class="metric"><span class="eyebrow">MIN LOT</span><input id="minLot" inputmode="decimal" type="number" min="0.001" step="0.001" placeholder="0.01"></label>
+      <label class="metric"><span class="eyebrow">VOLUME STEP · LOT</span><input id="lotStep" inputmode="decimal" type="number" min="0.001" step="0.001" placeholder="0.01"></label>
+      <label class="metric"><span class="eyebrow">MAX LOT</span><input id="maxLot" inputmode="decimal" type="number" min="0.01" step="0.01" placeholder="200"></label>
+      <label class="metric" style="grid-column:1/-1"><span class="eyebrow">RISK PER SIGNAL · % (0.1% – 2.0%)</span><input id="riskPercent" inputmode="decimal" type="number" min="0.1" max="2" step="0.1" placeholder="0.5"></label>
+    </div>
+    <div class="btnrow">
+      <button id="saveProfile" onclick="saveProfile()">حفظ وتأكيد مواصفات الحساب</button>
+      <button class="secondary" onclick="clearProfile()">مسح البيانات</button>
+    </div>
+    <div class="status"><i class="dot" id="profileDot"></i><span id="profileStatus">لم يتم تأكيد مواصفات الحساب بعد — لن نختلق رصيداً أو لوت افتراضي</span></div>
+    <div class="grid" style="margin-top:10px">
+      <div class="metric"><span class="eyebrow">RISK BUDGET / SIGNAL</span><b id="showRisk">—</b></div>
+      <div class="metric"><span class="eyebrow">DAILY LOSS LIMIT · 3R</span><b id="showDaily">—</b></div>
+      <div class="metric"><span class="eyebrow">ESTIMATED POSITION SIZE</span><b id="lots">—</b></div>
+      <div class="metric"><span class="eyebrow">EST. MARGIN REQUIRED</span><b id="marginReq">—</b></div>
+    </div>
+    <div class="small" id="lotnote" style="margin-top:8px">أدخل مواصفات حسابك واضغط حفظ لحساب حجم الصفقة والهامش التقديري.</div>
+  </section>
+
+  <!-- MT5 Verification & News Guard -->
+  <section class="card">
+    <b>فلاتر التنفيذ والأخبار · Exness MT5</b>
+    <div class="muted" style="margin:7px 0 10px">
+      أدخل السعر والسبريد الحاليين من MT5 لتفعيل فحص الفارق السعري ونسبة السبريد من المخاطرة. أي فارق كبير أو سبريد مرتفع سيحوّل الإشارة تلقائياً إلى <b>WAIT</b>.
+    </div>
+    <div class="grid">
+      <label class="metric"><span class="eyebrow">MT5 XAUUSDm PRICE</span><input id="mt5price" inputmode="decimal" type="number" step="0.001" placeholder="مثال: 2650.503"></label>
+      <label class="metric"><span class="eyebrow">MT5 SPREAD · USD</span><input id="mt5spread" inputmode="decimal" type="number" min="0" step="0.001" placeholder="مثال: 0.300"></label>
+    </div>
+    <div class="status" id="pricecheck">أدخل سعر XAUUSDm والسبريد من MT5 للتحقق من الانحراف والتكلفة.</div>
+    <label style="display:flex;gap:9px;align-items:center;margin-top:13px;font-size:13px;cursor:pointer">
+      <input id="newsblock" type="checkbox" style="width:18px;height:18px;margin:0;accent-color:#f4c96b">
+      يوجد خبر اقتصادي قوي قريب (خلال 30 دقيقة) — أوقف الإشارات
+    </label>
+    <div class="muted" style="margin-top:8px">فلتر الأخبار يدوي احترازي وليس ربطاً آلياً بالتقويم الاقتصادي. راجع أخبار USD (CPI / NFP / FOMC) بتوقيت تونس.</div>
+  </section>
+
+  <!-- Signal Summary -->
+  <section class="card">
+    <b>ملخص التفسير الفني</b>
+    <div id="checks" class="muted" style="margin-top:8px">لا توجد بيانات كافية للتحليل.</div>
+  </section>
+
+  <!-- History -->
+  <section class="card">
+    <b>سجل آخر الإشارات المؤكدة</b>
+    <div class="muted">يُسجّل فقط الإشارات المؤكدة (BUY/SELL) داخل متصفحك.</div>
+    <div id="history" class="muted" style="margin-top:8px">لا توجد إشارات مسجلة بعد.</div>
+    <button class="secondary" onclick="clearHistory()">مسح السجل</button>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="card warn">
+    <b>قيود وملاحظات مهمة</b>
+    <ul class="muted">
+      <li>مساعد تحليلي فقط (Signal Only) — لا ينفّذ صفقات ولا يضمن أي أرباح.</li>
+      <li>درجة التوافق (0–100) تقيس عدد الأدلة الفنية المستقلة المتفقة، وليست احتمال فوز.</li>
+      <li>المصادر العامة لا تساوي Tick feed وسيطك؛ قارن دائماً مع سعر XAUUSDm وسبريد Exness.</li>
+      <li>إذا كان المصدر يرسل Close فقط أو بلا Volume، يصرّح البوت بذلك صراحةً ولا يختلق FVG أو Order Block أو VWAP.</li>
+      <li>التنبيهات تعمل فقط عندما تكون الصفحة مفتوحة ومتصفحك يسمح بالإشعارات.</li>
+    </ul>
+  </section>
+
+  <div class="foot">GOLD AI PRO V7 · INSTITUTIONAL EDITION · EXNESS XAUUSDm · SIGNAL ONLY</div>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ==================== Utility Helpers ==================== */
+const $ = id => document.getElementById(id);
+const fmt2 = n => Number.isFinite(n) ? Number(n).toFixed(2) : '—';
+const fmtPrice = n => Number.isFinite(n) ? Number(n).toFixed(3) : '—';
+
+function parseFinite(v) {
+  if (v === null || v === undefined || typeof v === 'boolean' || Array.isArray(v)) return NaN;
+  if (typeof v === 'string' && v.trim() === '') return NaN;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function normalizeTimestamp(v) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v) || v <= 0) return null;
+    return v < 1e12 ? Math.round(v * 1000) : Math.round(v);
+  }
+  if (typeof v === 'string') {
+    const s = v.trim();
+    if (!s) return null;
+    if (/^\d+(\.\d+)?$/.test(s)) {
+      const num = Number(s);
+      if (!Number.isFinite(num) || num <= 0) return null;
+      return num < 1e12 ? Math.round(num * 1000) : Math.round(num);
+    }
+    const parsed = Date.parse(s);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function median(arr) {
+  if (!arr.length) return NaN;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/* ==================== Data Normalization & Resampling ==================== */
+function unwrapRows(obj) {
+  if (!obj) return [];
+  if (Array.isArray(obj)) return obj;
+  for (const k of ['points', 'data', 'candles', 'prices', 'results', 'items', 'ohlc', 'bars']) {
+    if (Array.isArray(obj[k])) return obj[k];
+    if (obj[k] && typeof obj[k] === 'object') {
+      for (const kk of ['points', 'data', 'candles', 'prices', 'ohlc', 'bars']) {
+        if (Array.isArray(obj[k][kk])) return obj[k][kk];
+      }
+    }
+  }
+  return [];
+}
+
+function normalizeRows(obj) {
+  const rows = unwrapRows(obj);
+  const byTime = new Map();
+  for (const x of rows) {
+    if (x === null || x === undefined) continue;
+    if (Array.isArray(x) && x.length >= 5) {
+      // Support [time, open, high, low, close, vol?] array format
+      const ms = normalizeTimestamp(x[0]);
+      const o = parseFinite(x[1]), h = parseFinite(x[2]), l = parseFinite(x[3]), c = parseFinite(x[4]);
+      const v = parseFinite(x[5]);
+      if (ms === null || !(c > 0)) continue;
+      const hasOHLC = o > 0 && h > 0 && l > 0 && h >= Math.max(o, c) && l <= Math.min(o, c) && h >= l;
+      byTime.set(ms, { t: ms, o: hasOHLC ? o : NaN, h: hasOHLC ? h : NaN, l: hasOHLC ? l : NaN, c, v: v >= 0 ? v : NaN, hasOHLC });
+      continue;
+    }
+    if (typeof x !== 'object') continue;
+    const ms = normalizeTimestamp(x.t ?? x.time ?? x.timestamp ?? x.date ?? x.datetime ?? x.openTime ?? x.open_time);
+    const c = parseFinite(x.c ?? x.close ?? x.price ?? x.value ?? x.last ?? x.spot);
+    if (ms === null || !(c > 0)) continue;
+    const o = parseFinite(x.o ?? x.open);
+    const h = parseFinite(x.h ?? x.high);
+    const l = parseFinite(x.l ?? x.low);
+    const v = parseFinite(x.v ?? x.volume ?? x.vol ?? x.tick_volume);
+    const hasOHLC = o > 0 && h > 0 && l > 0 && h >= l && h >= Math.min(o, c) && l <= Math.max(o, c);
+    const row = {
+      t: ms,
+      o: hasOHLC ? o : NaN,
+      h: hasOHLC ? h : NaN,
+      l: hasOHLC ? l : NaN,
+      c,
+      v: v >= 0 ? v : NaN,
+      hasOHLC
+    };
+    const prev = byTime.get(ms);
+    if (!prev || (!prev.hasOHLC && row.hasOHLC) || (!Number.isFinite(prev.v) && Number.isFinite(row.v))) {
+      byTime.set(ms, row);
+    }
+  }
+  return [...byTime.values()].sort((a, b) => a.t - b.t);
+}
+
+function inferIntervalMinutes(candles) {
+  if (!candles || candles.length < 3) return null;
+  const diffs = [];
+  for (let i = Math.max(1, candles.length - 60); i < candles.length; i++) {
+    const d = (candles[i].t - candles[i - 1].t) / 60000;
+    if (d > 0 && d < 24 * 60) diffs.push(d);
+  }
+  return diffs.length ? median(diffs) : null;
+}
+
+function resampleOHLC(candles, bucketMinutes) {
+  if (!candles || !candles.length) return [];
+  const bucketMs = bucketMinutes * 60000;
+  const buckets = new Map();
+  for (const x of candles) {
+    if (!Number.isFinite(x.t) || !(x.c > 0)) continue;
+    const k = Math.floor(x.t / bucketMs) * bucketMs;
+    const hi = x.hasOHLC ? x.h : x.c;
+    const lo = x.hasOHLC ? x.l : x.c;
+    const op = x.hasOHLC ? x.o : x.c;
+    let b = buckets.get(k);
+    if (!b) {
+      b = {
+        t: k,
+        o: op,
+        h: hi,
+        l: lo,
+        c: x.c,
+        v: Number.isFinite(x.v) ? x.v : NaN,
+        hasOHLC: !!x.hasOHLC,
+        count: 1
+      };
+      buckets.set(k, b);
+    } else {
+      b.h = Math.max(b.h, hi);
+      b.l = Math.min(b.l, lo);
+      b.c = x.c;
+      if (Number.isFinite(x.v)) b.v = Number.isFinite(b.v) ? b.v + x.v : x.v;
+      b.hasOHLC = b.hasOHLC && !!x.hasOHLC;
+      b.count++;
+    }
+  }
+  return [...buckets.values()].sort((a, b) => a.t - b.t);
+}
+
+function hasFullOHLC(candles) {
+  if (!candles || candles.length < 3) return false;
+  const tail = candles.slice(-30);
+  return tail.filter(c => c.hasOHLC).length >= Math.min(tail.length, 3) && tail.every(c => c.hasOHLC);
+}
+
+function hasUsableVolume(candles) {
+  if (!candles || !candles.length) return false;
+  const tail = candles.slice(-40);
+  const valid = tail.filter(c => Number.isFinite(c.v) && c.v > 0);
+  return valid.length >= Math.max(3, Math.floor(tail.length * 0.5));
+}
+
+function parseManualInput(raw) {
+  const txt = (raw || '').trim();
+  if (!txt) return [];
+  if (txt.startsWith('[') || txt.startsWith('{')) {
+    return normalizeRows(JSON.parse(txt));
+  }
+  // CSV: time,open,high,low,close[,volume]
+  const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    if (/^(time|date|t)\b/i.test(line)) continue;
+    const cols = line.split(/[,\t;]+/).map(s => s.trim());
+    if (cols.length >= 5) {
+      out.push({ t: cols[0], o: cols[1], h: cols[2], l: cols[3], c: cols[4], v: cols[5] });
+    } else if (cols.length === 2) {
+      out.push({ t: cols[0], c: cols[1] });
+    }
+  }
+  return normalizeRows(out);
+}
+
+/* ==================== Indicators (Supporting Only) ==================== */
+function emaSeries(values, period) {
+  if (!values || values.length < period) return [];
+  const k = 2 / (period + 1);
+  // SMA seed for accuracy
+  let sum = 0;
+  for (let i = 0; i < period; i++) sum += values[i];
+  let prev = sum / period;
+  const out = new Array(values.length).fill(NaN);
+  out[period - 1] = prev;
+  for (let i = period; i < values.length; i++) {
+    prev = values[i] * k + prev * (1 - k);
+    out[i] = prev;
+  }
+  return out;
+}
+
+function emaLast(values, period) {
+  const s = emaSeries(values, period);
+  return s.length ? s[s.length - 1] : NaN;
+}
+
+function rsiWilder(values, period = 14) {
+  if (!values || values.length < period + 1) return NaN;
+  let gainSum = 0, lossSum = 0;
+  for (let i = 1; i <= period; i++) {
+    const d = values[i] - values[i - 1];
+    if (d > 0) gainSum += d;
+    else lossSum -= d;
+  }
+  let avgGain = gainSum / period;
+  let avgLoss = lossSum / period;
+  for (let i = period + 1; i < values.length; i++) {
+    const d = values[i] - values[i - 1];
+    const g = d > 0 ? d : 0;
+    const l = d < 0 ? -d : 0;
+    avgGain = (avgGain * (period - 1) + g) / period;
+    avgLoss = (avgLoss * (period - 1) + l) / period;
+  }
+  if (avgLoss === 0) return avgGain === 0 ? 50 : 100;
+  return 100 - 100 / (1 + avgGain / avgLoss);
+}
+
+function atrSeries(candles, period = 14) {
+  if (!candles || candles.length < period + 1) return { series: [], isTrueRange: false };
+  const isTrueRange = hasFullOHLC(candles);
+  const tr = [];
+  for (let i = 1; i < candles.length; i++) {
+    const c = candles[i], prev = candles[i - 1];
+    if (isTrueRange && c.hasOHLC) {
+      tr.push(Math.max(c.h - c.l, Math.abs(c.h - prev.c), Math.abs(c.l - prev.c)));
+    } else {
+      tr.push(Math.abs(c.c - prev.c));
+    }
+  }
+  const out = [];
+  if (tr.length < period) return { series: [], isTrueRange };
+  let sum = 0;
+  for (let i = 0; i < period; i++) sum += tr[i];
+  let prevAtr = sum / period;
+  out.push(prevAtr);
+  for (let i = period; i < tr.length; i++) {
+    prevAtr = (prevAtr * (period - 1) + tr[i]) / period;
+    out.push(prevAtr);
+  }
+  return { series: out, isTrueRange };
+}
+
+function sessionVWAP(candles) {
+  if (!hasUsableVolume(candles)) return { value: NaN, available: false };
+  const last = candles[candles.length - 1];
+  const lastDay = new Date(last.t).toISOString().slice(0, 10);
+  let pv = 0, vol = 0;
+  for (const c of candles) {
+    const day = new Date(c.t).toISOString().slice(0, 10);
+    if (day !== lastDay) continue;
+    if (!Number.isFinite(c.v) || c.v <= 0) continue;
+    const tp = c.hasOHLC ? (c.h + c.l + c.c) / 3 : c.c;
+    pv += tp * c.v;
+    vol += c.v;
+  }
+  if (vol <= 0) return { value: NaN, available: false };
+  return { value: pv / vol, available: true, day: lastDay };
+}
+
+/* ==================== SMC / ICT / Price Action ==================== */
+function findSwings(candles, left = 2, right = 2) {
+  const hi = [], lo = [];
+  const ohlc = hasFullOHLC(candles);
+  for (let i = left; i < candles.length - right; i++) {
+    const hVal = ohlc && candles[i].hasOHLC ? candles[i].h : candles[i].c;
+    const lVal = ohlc && candles[i].hasOHLC ? candles[i].l : candles[i].c;
+    let isH = true, isL = true;
+    for (let j = i - left; j <= i + right; j++) {
+      if (j === i) continue;
+      const jh = ohlc && candles[j].hasOHLC ? candles[j].h : candles[j].c;
+      const jl = ohlc && candles[j].hasOHLC ? candles[j].l : candles[j].c;
+      if (jh >= hVal) isH = false;
+      if (jl <= lVal) isL = false;
+    }
+    if (isH) hi.push({ i, t: candles[i].t, p: hVal });
+    if (isL) lo.push({ i, t: candles[i].t, p: lVal });
+  }
+  return { hi, lo, ohlc };
+}
+
+function findEqualLevels(swings, atrVal) {
+  const tol = Math.max((atrVal || 0) * 0.25, 0.2);
+  const eq = [];
+  for (let i = swings.length - 1; i >= 1; i--) {
+    for (let j = i - 1; j >= Math.max(0, i - 6); j--) {
+      if (Math.abs(swings[i].p - swings[j].p) <= tol) {
+        eq.push({ p: (swings[i].p + swings[j].p) / 2, idxA: swings[j].i, idxB: swings[i].i, count: 2 });
+        return eq; // Return most recent liquidity pool
+      }
+    }
+  }
+  return eq;
+}
+
+function analyzeStructure(candles, atrVal) {
+  const sw = findSwings(candles, 2, 2);
+  const n = candles.length;
+  const last = candles[n - 1];
+  const lastClose = last.c;
+  const lastHi = sw.hi.at(-1) || null;
+  const prevHi = sw.hi.length >= 2 ? sw.hi.at(-2) : null;
+  const lastLo = sw.lo.at(-1) || null;
+  const prevLo = sw.lo.length >= 2 ? sw.lo.at(-2) : null;
+
+  const hh = !!(lastHi && prevHi && lastHi.p > prevHi.p);
+  const lh = !!(lastHi && prevHi && lastHi.p < prevHi.p);
+  const hl = !!(lastLo && prevLo && lastLo.p > prevLo.p);
+  const ll = !!(lastLo && prevLo && lastLo.p < prevLo.p);
+
+  let priorTrend = 'RANGE';
+  if (hh && hl) priorTrend = 'BULLISH';
+  else if (lh && ll) priorTrend = 'BEARISH';
+  else if (hh && !ll) priorTrend = 'LEAN_BULL';
+  else if (ll && !hh) priorTrend = 'LEAN_BEAR';
+
+  // Ensure swings are not absurdly stale (> 65 bars)
+  const freshHi = lastHi && (n - 1 - lastHi.i) <= 65 ? lastHi : null;
+  const freshLo = lastLo && (n - 1 - lastLo.i) <= 65 ? lastLo : null;
+
+  const brokeUp = !!(freshHi && lastClose > freshHi.p);
+  const brokeDn = !!(freshLo && lastClose < freshLo.p);
+
+  // Check if recent break is BOS (continuation) or CHOCH (reversal against prior structure)
+  let event = 'NONE';
+  let eventDir = 'NEUTRAL';
+  if (brokeUp && !brokeDn) {
+    eventDir = 'BUY';
+    event = (priorTrend === 'BEARISH' || priorTrend === 'LEAN_BEAR') ? 'CHOCH' : 'BOS';
+  } else if (brokeDn && !brokeUp) {
+    eventDir = 'SELL';
+    event = (priorTrend === 'BULLISH' || priorTrend === 'LEAN_BULL') ? 'CHOCH' : 'BOS';
+  }
+
+  // Also check if break occurred in the previous 1-4 bars (fresh structural shift)
+  if (event === 'NONE' && n >= 6) {
+    const recentBreaks = candles.slice(-5);
+    const refHi = sw.hi.filter(s => s.i < n - 5).at(-1) || null;
+    const refLo = sw.lo.filter(s => s.i < n - 5).at(-1) || null;
+    const recentBull = refHi && (n - 1 - refHi.i) <= 70 && recentBreaks.some(c => c.c > refHi.p) && lastClose > refHi.p;
+    const recentBear = refLo && (n - 1 - refLo.i) <= 70 && recentBreaks.some(c => c.c < refLo.p) && lastClose < refLo.p;
+    if (recentBull && !recentBear) {
+      eventDir = 'BUY';
+      event = (priorTrend === 'BEARISH' || priorTrend === 'LEAN_BEAR') ? 'CHOCH' : 'BOS';
+    } else if (recentBear && !recentBull) {
+      eventDir = 'SELL';
+      event = (priorTrend === 'BULLISH' || priorTrend === 'LEAN_BULL') ? 'CHOCH' : 'BOS';
+    }
+  }
+
+  const eqh = findEqualLevels(sw.hi, atrVal);
+  const eql = findEqualLevels(sw.lo, atrVal);
+  const sequenceLabel = [
+    lastHi && prevHi ? (hh ? 'HH' : lh ? 'LH' : 'EQH') : null,
+    lastLo && prevLo ? (hl ? 'HL' : ll ? 'LL' : 'EQL') : null
+  ].filter(Boolean).join(' / ') || 'غير كافٍ';
+
+  return {
+    sw, priorTrend, sequenceLabel, event, eventDir,
+    lastHi, prevHi, lastLo, prevLo, eqh: eqh[0] || null, eql: eql[0] || null,
+    hh, hl, lh, ll
+  };
+}
+
+function detectLiquiditySweep(candles, structure) {
+  const n = candles.length;
+  if (n < 10) return { buy: false, sell: false, mode: 'none', level: NaN, falseBreak: false };
+  const ohlc = hasFullOHLC(candles);
+  const windowLookback = candles.slice(Math.max(0, n - 30), n - 3); // strictly excludes last 3 bars!
+  if (!windowLookback.length) return { buy: false, sell: false, mode: 'none', level: NaN, falseBreak: false };
+
+  const priorLowPool = structure.eql?.p ?? Math.min(...windowLookback.map(c => ohlc && c.hasOHLC ? c.l : c.c));
+  const priorHighPool = structure.eqh?.p ?? Math.max(...windowLookback.map(c => ohlc && c.hasOHLC ? c.h : c.c));
+  const recentBars = candles.slice(-3); // inspect last 3 bars for sweep + reclaim/rejection
+
+  let buySweep = false, sellSweep = false, buyLevel = priorLowPool, sellLevel = priorHighPool;
+  let falseBreakDir = null;
+
+  for (const bar of recentBars) {
+    const lowProbe = ohlc && bar.hasOHLC ? bar.l : bar.c;
+    const highProbe = ohlc && bar.hasOHLC ? bar.h : bar.c;
+    if (lowProbe < priorLowPool && bar.c > priorLowPool) {
+      buySweep = true;
+      if (ohlc && bar.hasOHLC) falseBreakDir = 'BULL_TRAP_BELOW';
+    }
+    if (highProbe > priorHighPool && bar.c < priorHighPool) {
+      sellSweep = true;
+      if (ohlc && bar.hasOHLC) falseBreakDir = 'BEAR_TRAP_ABOVE';
+    }
+  }
+  // Confirm current close still honors the reclaim/rejection
+  const curClose = candles[n - 1].c;
+  if (buySweep && curClose <= priorLowPool) buySweep = false;
+  if (sellSweep && curClose >= priorHighPool) sellSweep = false;
+
+  return {
+    buy: buySweep,
+    sell: sellSweep,
+    mode: ohlc ? 'OHLC_WICK' : 'CLOSE_ONLY',
+    buyLevel,
+    sellLevel,
+    falseBreakDir
+  };
+}
+
+function detectUnmitigatedFVG(candles, dir, atrVal) {
+  if (!hasFullOHLC(candles) || candles.length < 4) return null;
+  const minGap = Math.max((atrVal || 0) * 0.12, 0.05);
+  const start = Math.max(2, candles.length - 60);
+  const lastPrice = candles[candles.length - 1].c;
+
+  for (let i = candles.length - 1; i >= start; i--) {
+    const a = candles[i - 2], c = candles[i];
+    if (!a.hasOHLC || !c.hasOHLC) continue;
+    if (dir === 'BUY' && c.l > a.h && (c.l - a.h) >= minGap) {
+      const zoneLow = a.h, zoneHigh = c.l;
+      // Check if subsequent candles completely mitigated (closed below zoneLow)
+      let mitigated = false;
+      for (let j = i + 1; j < candles.length; j++) {
+        if (candles[j].c < zoneLow || candles[j].l <= zoneLow) { mitigated = true; break; }
+      }
+      if (!mitigated) {
+        const retesting = (candles[candles.length - 1].l <= zoneHigh && lastPrice >= zoneLow);
+        return { type: 'BULLISH', low: zoneLow, high: zoneHigh, retesting, barIndex: i, size: zoneHigh - zoneLow };
+      }
+    }
+    if (dir === 'SELL' && c.h < a.l && (a.l - c.h) >= minGap) {
+      const zoneLow = c.h, zoneHigh = a.l;
+      let mitigated = false;
+      for (let j = i + 1; j < candles.length; j++) {
+        if (candles[j].c > zoneHigh || candles[j].h >= zoneHigh) { mitigated = true; break; }
+      }
+      if (!mitigated) {
+        const retesting = (candles[candles.length - 1].h >= zoneLow && lastPrice <= zoneHigh);
+        return { type: 'BEARISH', low: zoneLow, high: zoneHigh, retesting, barIndex: i, size: zoneHigh - zoneLow };
+      }
+    }
+  }
+  return null;
+}
+
+function detectOrderBlock(candles, dir, atrVal) {
+  if (!hasFullOHLC(candles) || candles.length < 10 || !(atrVal > 0)) return null;
+  const lastPrice = candles[candles.length - 1].c;
+  const minIdx = Math.max(1, candles.length - 50);
+
+  for (let i = candles.length - 3; i >= minIdx; i--) {
+    const ob = candles[i];
+    const next = candles[i + 1];
+    if (!ob.hasOHLC || !next.hasOHLC) continue;
+    const impulseBody = Math.abs(next.c - next.o);
+    const impulseRange = next.h - next.l;
+    const strongImpulse = impulseBody >= atrVal * 1.2 && impulseRange > 0 && (impulseBody / impulseRange) >= 0.5;
+    if (!strongImpulse) continue;
+
+    if (dir === 'BUY' && ob.c < ob.o && next.c > next.o && next.c > ob.h) {
+      const low = ob.l, high = ob.h;
+      let mitigated = false;
+      for (let j = i + 2; j < candles.length; j++) {
+        if (candles[j].c < low) { mitigated = true; break; }
+      }
+      if (!mitigated) {
+        const retesting = candles[candles.length - 1].l <= high && lastPrice >= low;
+        return { type: 'BULLISH_OB', low, high, retesting, barIndex: i };
+      }
+    }
+    if (dir === 'SELL' && ob.c > ob.o && next.c < next.o && next.c < ob.l) {
+      const low = ob.l, high = ob.h;
+      let mitigated = false;
+      for (let j = i + 2; j < candles.length; j++) {
+        if (candles[j].c > high) { mitigated = true; break; }
+      }
+      if (!mitigated) {
+        const retesting = candles[candles.length - 1].h >= low && lastPrice <= high;
+        return { type: 'BEARISH_OB', low, high, retesting, barIndex: i };
+      }
+    }
+  }
+  return null;
+}
+
+function detectDisplacement(candles, dir, atrVal) {
+  if (!hasFullOHLC(candles) || candles.length < 3 || !(atrVal > 0)) {
+    return { active: false, ratio: NaN, bodyRatio: NaN, available: false };
+  }
+  const tail = candles.slice(-3);
+  for (let i = tail.length - 1; i >= 0; i--) {
+    const c = tail[i];
+    if (!c.hasOHLC) continue;
+    const body = Math.abs(c.c - c.o);
+    const range = c.h - c.l;
+    const ratio = body / atrVal;
+    const bodyRatio = range > 0 ? body / range : 0;
+    const aligned = (dir === 'BUY' && c.c > c.o) || (dir === 'SELL' && c.c < c.o);
+    if (aligned && ratio >= 1.35 && bodyRatio >= 0.55) {
+      return { active: true, ratio, bodyRatio, available: true };
+    }
+  }
+  const last = candles[candles.length - 1];
+  const body = Math.abs(last.c - last.o);
+  const range = last.h - last.l;
+  return { active: false, ratio: body / atrVal, bodyRatio: range > 0 ? body / range : 0, available: true };
+}
+
+function detectPriceAction(candles, dir, structure) {
+  if (!hasFullOHLC(candles) || candles.length < 3) {
+    return { available: false, pattern: 'غير متاح (Close-only)', confirmed: false, patterns: [] };
+  }
+  const cur = candles[candles.length - 1];
+  const prev = candles[candles.length - 2];
+  const patterns = [];
+
+  if (cur.hasOHLC) {
+    const body = Math.abs(cur.c - cur.o);
+    const range = cur.h - cur.l;
+    const upperWick = cur.h - Math.max(cur.o, cur.c);
+    const lowerWick = Math.min(cur.o, cur.c) - cur.l;
+    if (range > 0) {
+      // Pin bar / Rejection candle
+      if (dir === 'BUY' && lowerWick >= body * 2 && lowerWick >= range * 0.55 && upperWick <= range * 0.25) {
+        patterns.push('Bullish Rejection / Pin Bar');
+      }
+      if (dir === 'SELL' && upperWick >= body * 2 && upperWick >= range * 0.55 && lowerWick <= range * 0.25) {
+        patterns.push('Bearish Rejection / Pin Bar');
+      }
+    }
+  }
+  if (cur.hasOHLC && prev.hasOHLC) {
+    // Engulfing
+    if (dir === 'BUY' && prev.c < prev.o && cur.c > cur.o && cur.c >= prev.o && cur.o <= prev.c) {
+      patterns.push('Bullish Engulfing');
+    }
+    if (dir === 'SELL' && prev.c > prev.o && cur.c < cur.o && cur.c <= prev.o && cur.o >= prev.c) {
+      patterns.push('Bearish Engulfing');
+    }
+  }
+  // Breakout & retest of prior swing
+  if (dir === 'BUY' && structure.lastHi && cur.hasOHLC) {
+    const lvl = structure.lastHi.p;
+    if (prev.c > lvl && cur.l <= lvl * 1.0005 && cur.c > lvl) patterns.push('Breakout & Retest');
+  }
+  if (dir === 'SELL' && structure.lastLo && cur.hasOHLC) {
+    const lvl = structure.lastLo.p;
+    if (prev.c < lvl && cur.h >= lvl * 0.9995 && cur.c < lvl) patterns.push('Breakout & Retest');
+  }
+
+  return {
+    available: true,
+    confirmed: patterns.length > 0,
+    pattern: patterns.length ? patterns.join(' + ') : 'لا يوجد نموذج شموع مؤكد',
+    patterns
+  };
+}
+
+function calcPremiumDiscountOTE(candles, dir, price) {
+  const win = candles.slice(-80);
+  const ohlc = hasFullOHLC(candles);
+  const hi = Math.max(...win.map(c => ohlc && c.hasOHLC ? c.h : c.c));
+  const lo = Math.min(...win.map(c => ohlc && c.hasOHLC ? c.l : c.c));
+  const range = hi - lo;
+  if (!(range > 0)) return { valid: false, pct: NaN, zone: 'غير محدد', inOTE: false };
+  const pct = ((price - lo) / range) * 100; // 0 = range low, 100 = range high
+  const zone = pct > 52 ? 'PREMIUM' : pct < 48 ? 'DISCOUNT' : 'EQUILIBRIUM';
+  // OTE for BUY = pullback 61.8%-78.6% from high => pct between 21.4% and 38.2%
+  // OTE for SELL = pullback 61.8%-78.6% from low => pct between 61.8% and 78.6%
+  const inOTE = (dir === 'BUY' && pct >= 21.4 && pct <= 38.2) || (dir === 'SELL' && pct >= 61.8 && pct <= 78.6);
+  const alignedZone = (dir === 'BUY' && zone === 'DISCOUNT') || (dir === 'SELL' && zone === 'PREMIUM');
+  return { valid: true, hi, lo, pct, zone, inOTE, alignedZone };
+}
+
+function analyzeTimeframe(candles, label) {
+  const count = candles ? candles.length : 0;
+  if (!candles || count < 20) {
+    return { label, dir: 'غير كافٍ', count, ema50: NaN, ema200: NaN, rsi: NaN, atr: NaN, struct: null };
+  }
+  const closes = candles.map(c => c.c);
+  const ema50 = emaLast(closes, 50);
+  const ema200 = emaLast(closes, 200);
+  const r = rsiWilder(closes, 14);
+  const atrRes = atrSeries(candles, 14);
+  const atrVal = atrRes.series.length ? atrRes.series[atrRes.series.length - 1] : NaN;
+  const struct = analyzeStructure(candles, atrVal);
+  const lastClose = closes[closes.length - 1];
+
+  // Determine TF bias from structure FIRST, supported by EMA 50/200 when available
+  let dir = 'NEUTRAL';
+  if (struct.eventDir !== 'NEUTRAL' && (struct.event === 'BOS' || struct.event === 'CHOCH')) {
+    dir = struct.eventDir;
+  } else if (struct.priorTrend === 'BULLISH' || struct.priorTrend === 'LEAN_BULL') {
+    dir = 'BUY';
+  } else if (struct.priorTrend === 'BEARISH' || struct.priorTrend === 'LEAN_BEAR') {
+    dir = 'SELL';
+  } else if (Number.isFinite(ema50) && Number.isFinite(ema200)) {
+    if (ema50 > ema200 && lastClose >= ema50) dir = 'BUY';
+    else if (ema50 < ema200 && lastClose <= ema50) dir = 'SELL';
+  } else if (Number.isFinite(ema50)) {
+    if (lastClose > ema50 * 1.0005) dir = 'BUY';
+    else if (lastClose < ema50 * 0.9995) dir = 'SELL';
+  } else if (count >= 20 && Number.isFinite(atrVal) && atrVal > 0) {
+    // Fallback for short HTF history (<50 bars) with monotonic directional displacement
+    const netMove = lastClose - closes[0];
+    if (Math.abs(netMove) >= atrVal * 2.5) {
+      dir = netMove > 0 ? 'BUY' : 'SELL';
+    }
+  }
+
+  return { label, dir, count, ema50, ema200, rsi: r, atr: atrVal, atrIsTR: atrRes.isTrueRange, struct };
+}
+
+function classifyRegime(tf5, tf15, tf1, sweep, disp, atrRatio) {
+  if (Number.isFinite(atrRatio) && atrRatio > 2.2) return 'HIGH VOLATILITY';
+  if (sweep.falseBreakDir) return 'LIQUIDITY MANIPULATION';
+  if (tf5.struct?.event === 'CHOCH' && (sweep.buy || sweep.sell)) return 'TREND REVERSAL';
+  if (tf5.struct?.event === 'BOS' && tf15.dir === tf5.struct.eventDir && (tf1.dir === tf5.struct.eventDir || tf1.dir === 'غير كافٍ')) {
+    return 'TREND CONTINUATION';
+  }
+  if ((sweep.buy || sweep.sell) && !disp.active && tf5.struct?.event === 'NONE') return 'FALSE BREAKOUT';
+  if (tf5.struct?.priorTrend === 'RANGE' && tf15.dir === 'NEUTRAL') return 'CONSOLIDATION';
+  return 'UNCLEAR';
+}
+
+/* ==================== Core Multi-Factor Analysis Engine ==================== */
+function analyzeMarket(inputCandles, options = {}) {
+  const {
+    liveSpot = null,
+    spread = null,
+    mt5Price = null,
+    candlesH1Override = null,
+    candlesH4Override = null
+  } = options;
+
+  if (!inputCandles || inputCandles.length < 40) {
+    throw new Error('عدد الشموع غير كافٍ للتحليل (نحتاج 40 شمعة على الأقل)');
+  }
+
+  const rawInterval = inferIntervalMinutes(inputCandles);
+  const m5Candles = (rawInterval !== null && rawInterval < 4) ? resampleOHLC(inputCandles, 5) : inputCandles;
+  const m15Candles = (rawInterval !== null && rawInterval <= 15) ? resampleOHLC(inputCandles, 15) : inputCandles;
+  const h1Candles = (candlesH1Override && candlesH1Override.length >= 20) ? candlesH1Override : resampleOHLC(inputCandles, 60);
+  const h4Candles = (candlesH4Override && candlesH4Override.length >= 20) ? candlesH4Override : resampleOHLC(inputCandles, 240);
+
+  const closes = m5Candles.map(c => c.c);
+  const lastCandle = m5Candles[m5Candles.length - 1];
+  const lastClose = lastCandle.c;
+
+  // Use liveSpot as entry reference when provided & valid
+  const entry = (Number.isFinite(liveSpot) && liveSpot > 0) ? liveSpot : lastClose;
+  const ohlcAvailable = hasFullOHLC(m5Candles);
+  const volAvailable = hasUsableVolume(m5Candles);
+
+  // Indicators
+  const ema50 = emaLast(closes, 50);
+  const ema200 = emaLast(closes, 200);
+  const rsi14 = rsiWilder(closes, 14);
+  const vwap = sessionVWAP(m5Candles);
+  const atrRes = atrSeries(m5Candles, 14);
+  const atr14 = atrRes.series.length ? atrRes.series[atrRes.series.length - 1] : NaN;
+  const baselineAtr = atrRes.series.length >= 10 ? median(atrRes.series.slice(-60)) : atr14;
+  const atrRatio = (Number.isFinite(atr14) && Number.isFinite(baselineAtr) && baselineAtr > 0) ? (atr14 / baselineAtr) : NaN;
+
+  // MTF analysis
+  const m5 = analyzeTimeframe(m5Candles, 'M5');
+  const m15 = analyzeTimeframe(m15Candles, 'M15');
+  const h1 = analyzeTimeframe(h1Candles, 'H1');
+  const h4 = analyzeTimeframe(h4Candles, 'H4');
+
+  // Primary setup structure on M5 + context on M15
+  const structM5 = m5.struct;
+  const sweepM5 = detectLiquiditySweep(m5Candles, structM5);
+  const sweepM15 = m15Candles.length >= 15 ? detectLiquiditySweep(m15Candles, m15.struct) : { buy: false, sell: false };
+
+  // Candidate direction comes from STRUCTURE first, then liquidity sweep, then M15/H1 bias
+  let dir = 'NEUTRAL';
+  if (structM5.eventDir !== 'NEUTRAL') {
+    dir = structM5.eventDir;
+  } else if (sweepM5.buy && !sweepM5.sell) {
+    dir = 'BUY';
+  } else if (sweepM5.sell && !sweepM5.buy) {
+    dir = 'SELL';
+  } else if (m15.dir === 'BUY' || m15.dir === 'SELL') {
+    dir = m15.dir;
+  } else if (h1.dir === 'BUY' || h1.dir === 'SELL') {
+    dir = h1.dir;
+  }
+
+  const fvgM5 = dir !== 'NEUTRAL' ? detectUnmitigatedFVG(m5Candles, dir, atr14) : null;
+  const fvgM15 = (dir !== 'NEUTRAL' && !fvgM5 && m15Candles.length >= 10) ? detectUnmitigatedFVG(m15Candles, dir, m15.atr || atr14) : null;
+  const fvg = fvgM5 || fvgM15;
+
+  const obM5 = dir !== 'NEUTRAL' ? detectOrderBlock(m5Candles, dir, atr14) : null;
+  const obM15 = (dir !== 'NEUTRAL' && !obM5 && m15Candles.length >= 10) ? detectOrderBlock(m15Candles, dir, m15.atr || atr14) : null;
+  const ob = obM5 || obM15;
+
+  const disp = dir !== 'NEUTRAL' ? detectDisplacement(m5Candles, dir, atr14) : { active: false, ratio: NaN, bodyRatio: NaN, available: ohlcAvailable };
+  const pa = dir !== 'NEUTRAL' ? detectPriceAction(m5Candles, dir, structM5) : { available: ohlcAvailable, confirmed: false, pattern: '—', patterns: [] };
+  const pd = dir !== 'NEUTRAL' ? calcPremiumDiscountOTE(m15Candles.length >= 30 ? m15Candles : m5Candles, dir, entry) : { valid: false, pct: NaN, zone: '—', inOTE: false, alignedZone: false };
+
+  const hasSweep = (dir === 'BUY' && (sweepM5.buy || sweepM15.buy)) || (dir === 'SELL' && (sweepM5.sell || sweepM15.sell));
+  const hasStructBreak = structM5.eventDir === dir && (structM5.event === 'BOS' || structM5.event === 'CHOCH');
+  const hasCHOCH = structM5.eventDir === dir && structM5.event === 'CHOCH';
+  const hasBOS = structM5.eventDir === dir && structM5.event === 'BOS';
+  const hasZone = !!(fvg || ob);
+  const hasPA = pa.confirmed;
+
+  /* ---- Strictly Bounded 0-100 Evidence Score ---- */
+  const breakdown = [];
+  const tags = [];
+  const why = [];
+  const addPts = (label, pts, maxPts, detail, tag) => {
+    breakdown.push({ label, pts, maxPts, detail });
+    if (pts > 0 && tag) tags.push(tag);
+    if (detail) why.push(detail);
+  };
+
+  // 1. HTF Alignment (max 25)
+  let htfPts = 0;
+  if (dir !== 'NEUTRAL') {
+    if (h4.dir === dir) htfPts += 10;
+    else if (h4.dir === 'NEUTRAL') htfPts += 4;
+    if (h1.dir === dir) htfPts += 10;
+    if (m15.dir === dir) htfPts += 5;
+  }
+  addPts('توافق الأطر الزمنية (H4/H1/M15)', htfPts, 25,
+    `H4:${h4.dir} · H1:${h1.dir} · M15:${m15.dir}`,
+    htfPts >= 20 ? 'MTF aligned' : (htfPts >= 10 ? 'Partial MTF' : null));
+
+  // 2. Market Structure (max 20)
+  let structPts = 0;
+  if (hasCHOCH) structPts += 15;
+  else if (hasBOS) structPts += 12;
+  const seqAligned = (dir === 'BUY' && structM5.hh && structM5.hl) || (dir === 'SELL' && structM5.lh && structM5.ll);
+  if (seqAligned) structPts += 5;
+  structPts = Math.min(20, structPts);
+  addPts('هيكل السوق (BOS/CHOCH/HH-LL)', structPts, 20,
+    hasCHOCH ? `CHOCH ${dir}` : hasBOS ? `BOS ${dir}` : `الهيكل: ${structM5.sequenceLabel}`,
+    hasCHOCH ? 'CHOCH' : hasBOS ? 'BOS' : null);
+
+  // 3. Liquidity Sweep (max 15)
+  let sweepPts = 0;
+  if (hasSweep) sweepPts = sweepM5.mode === 'OHLC_WICK' ? 15 : 10;
+  addPts('سحب السيولة (Liquidity Sweep)', sweepPts, 15,
+    hasSweep ? `تم سحب السيولة (${sweepM5.mode === 'OHLC_WICK' ? 'ذيل شمعة OHLC' : 'Close-only'})` : 'لا يوجد Liquidity Sweep مؤكد',
+    hasSweep ? 'Liquidity Sweep' : null);
+
+  // 4. ICT Zones: FVG / OB / P-D / OTE (max 20)
+  let ictPts = 0;
+  const ictNotes = [];
+  if (fvg) {
+    ictPts += fvg.retesting ? 7 : 3;
+    ictNotes.push(`FVG ${fvg.type}${fvg.retesting ? ' (Retest)' : ''}`);
+    tags.push(fvg.retesting ? 'FVG Retest' : 'FVG');
+  }
+  if (ob) {
+    ictPts += ob.retesting ? 7 : 3;
+    ictNotes.push(`OB ${ob.type}${ob.retesting ? ' (Retest)' : ''}`);
+    tags.push(ob.retesting ? 'OB Retest' : 'Order Block');
+  }
+  if (pd.valid && pd.alignedZone) {
+    ictPts += 3;
+    ictNotes.push(pd.zone);
+    tags.push(pd.zone);
+  }
+  if (pd.valid && pd.inOTE) {
+    ictPts += 3;
+    ictNotes.push('OTE 0.618-0.786');
+    tags.push('OTE');
+  }
+  ictPts = Math.min(20, ictPts);
+  addPts('مناطق ICT (FVG / OB / OTE)', ictPts, 20,
+    ictNotes.length ? ictNotes.join(' + ') : (ohlcAvailable ? 'لا توجد مناطق ICT متوافقة' : 'FVG/OB غير متاحين (المصدر Close-only)'),
+    null);
+
+  // 5. Price Action & Displacement (max 10)
+  let paPts = 0;
+  if (disp.active) { paPts += 5; tags.push('Displacement'); }
+  if (pa.confirmed) { paPts += 5; tags.push('Price Action'); }
+  addPts('الزخم وسلوك السعر (PA / Displacement)', paPts, 10,
+    [disp.active ? `Displacement (${disp.ratio.toFixed(2)}×ATR)` : null, pa.confirmed ? pa.pattern : null].filter(Boolean).join(' + ') || 'لا يوجد نموذج شموع/Displacement',
+    null);
+
+  // 6. Supporting Indicators (max 10 — NEVER enough alone!)
+  let indPts = 0;
+  const indDetails = [];
+  if (Number.isFinite(ema50) && Number.isFinite(ema200)) {
+    if ((dir === 'BUY' && ema50 > ema200 && entry >= ema50) || (dir === 'SELL' && ema50 < ema200 && entry <= ema50)) {
+      indPts += 4; indDetails.push('EMA50/200 متوافق'); tags.push('EMA50/200');
+    } else indDetails.push('EMA50/200 غير متوافق');
+  } else if (Number.isFinite(ema50)) {
+    if ((dir === 'BUY' && entry > ema50) || (dir === 'SELL' && entry < ema50)) {
+      indPts += 2; indDetails.push('EMA50 متوافق (EMA200 غير كافٍ)');
+    }
+  } else {
+    indDetails.push('EMA50/200: بيانات غير كافية');
+  }
+  if (Number.isFinite(rsi14)) {
+    if ((dir === 'BUY' && rsi14 >= 48 && rsi14 <= 70) || (dir === 'SELL' && rsi14 <= 52 && rsi14 >= 30)) {
+      indPts += 3; indDetails.push(`RSI ${rsi14.toFixed(1)}`); tags.push('RSI 14');
+    } else indDetails.push(`RSI ${rsi14.toFixed(1)} (محايد/تشبع)`);
+  }
+  if (vwap.available) {
+    if ((dir === 'BUY' && entry >= vwap.value) || (dir === 'SELL' && entry <= vwap.value)) {
+      indPts += 3; indDetails.push('VWAP متوافق'); tags.push('VWAP');
+    } else indDetails.push('VWAP معاكس');
+  } else {
+    indDetails.push('VWAP غير متاح (بلا Volume)');
+  }
+  indPts = Math.min(10, indPts);
+  addPts('المؤشرات المساعدة (EMA/RSI/VWAP)', indPts, 10, indDetails.join(' · '), null);
+
+  const score = clamp(breakdown.reduce((acc, b) => acc + b.pts, 0), 0, 100);
+
+  /* ---- Risk Levels: Structural SL & Liquidity-Based TPs ---- */
+  const safeAtr = Number.isFinite(atr14) && atr14 > 0 ? atr14 : entry * 0.001;
+  let slAnchor;
+  if (dir === 'BUY') {
+    const candidates = [
+      ob ? ob.low - safeAtr * 0.25 : NaN,
+      sweepM5.buy ? sweepM5.buyLevel - safeAtr * 0.3 : NaN,
+      structM5.lastLo ? structM5.lastLo.p - safeAtr * 0.2 : NaN,
+      entry - safeAtr * 1.8
+    ].filter(v => Number.isFinite(v) && v < entry);
+    slAnchor = candidates.length ? Math.max(...candidates.filter(v => entry - v >= safeAtr * 0.8), candidates[candidates.length - 1]) : entry - safeAtr * 1.8;
+  } else if (dir === 'SELL') {
+    const candidates = [
+      ob ? ob.high + safeAtr * 0.25 : NaN,
+      sweepM5.sell ? sweepM5.sellLevel + safeAtr * 0.3 : NaN,
+      structM5.lastHi ? structM5.lastHi.p + safeAtr * 0.2 : NaN,
+      entry + safeAtr * 1.8
+    ].filter(v => Number.isFinite(v) && v > entry);
+    slAnchor = candidates.length ? Math.min(...candidates.filter(v => v - entry >= safeAtr * 0.8), candidates[candidates.length - 1]) : entry + safeAtr * 1.8;
+  } else {
+    slAnchor = NaN;
+  }
+
+  const sl = slAnchor;
+  const risk = Number.isFinite(sl) ? Math.abs(entry - sl) : NaN;
+  const spreadVal = (Number.isFinite(spread) && spread >= 0) ? spread : 0;
+
+  // Targets: prioritize opposing structural liquidity levels when beyond >= 1.5R, else R multiples
+  let tp1 = NaN, tp2 = NaN, tp3 = NaN;
+  let tpSource = 'R-Multiple projection';
+  if (dir !== 'NEUTRAL' && Number.isFinite(risk) && risk > 0) {
+    const sign = dir === 'BUY' ? 1 : -1;
+    const minTP1 = entry + sign * risk * 1.5;
+    const oppSwings = (dir === 'BUY' ? [...m5.struct.sw.hi, ...(m15.struct?.sw?.hi || [])] : [...m5.struct.sw.lo, ...(m15.struct?.sw?.lo || [])])
+      .map(s => s.p)
+      .filter(p => dir === 'BUY' ? p > entry + risk * 1.0 : p < entry - risk * 1.0)
+      .sort((a, b) => dir === 'BUY' ? a - b : b - a);
+    const viableTP1 = oppSwings.find(p => dir === 'BUY' ? p >= minTP1 : p <= minTP1);
+    if (viableTP1 !== undefined) {
+      tp1 = viableTP1;
+      tpSource = 'Opposing Liquidity + R-multiples';
+    } else if (oppSwings.length > 0) {
+      // Closest opposing liquidity is BEFORE 1.5R -> flag poor R:R honestly!
+      tp1 = oppSwings[0];
+      tpSource = 'Opposing Liquidity (قريب — قد يضعف R:R)';
+    } else {
+      tp1 = entry + sign * risk * 1.5;
+    }
+    const baseR = Math.max(risk * 2.5, Math.abs(tp1 - entry) + risk);
+    tp2 = entry + sign * baseR;
+    tp3 = entry + sign * Math.max(risk * 3.5, Math.abs(tp2 - entry) + risk);
+  }
+
+  const effectiveRisk = Number.isFinite(risk) ? risk + spreadVal : NaN;
+  const reward1 = Number.isFinite(tp1) ? Math.max(0, Math.abs(tp1 - entry) - spreadVal) : NaN;
+  const reward2 = Number.isFinite(tp2) ? Math.max(0, Math.abs(tp2 - entry) - spreadVal) : NaN;
+  const reward3 = Number.isFinite(tp3) ? Math.max(0, Math.abs(tp3 - entry) - spreadVal) : NaN;
+  const rr1 = (Number.isFinite(effectiveRisk) && effectiveRisk > 0) ? reward1 / effectiveRisk : NaN;
+  const rr2 = (Number.isFinite(effectiveRisk) && effectiveRisk > 0) ? reward2 / effectiveRisk : NaN;
+  const rr3 = (Number.isFinite(effectiveRisk) && effectiveRisk > 0) ? reward3 / effectiveRisk : NaN;
+
+  /* ---- Hard Quality Gates (Anti-Indicator-Only & Risk Protection) ---- */
+  const blockers = [];
+  const warnings = [];
+  const regime = classifyRegime(m5, m15, h1, sweepM5, disp, atrRatio);
+
+  if (dir === 'NEUTRAL') blockers.push('الاتجاه الهيكلي غير واضح (NEUTRAL)');
+
+  // Mandatory non-indicator confluence gate (Section 10!)
+  if (!hasStructBreak) blockers.push('لا يوجد BOS أو CHOCH مؤكد (ممنوع الدخول بالمؤشرات فقط)');
+  if (!(hasSweep || hasZone || hasPA)) blockers.push('لا يوجد تأكيد Liquidity Sweep أو FVG/OB أو نموذج Price Action');
+
+  // Higher-timeframe rules (Section 5)
+  const isStrongReversal = hasCHOCH && hasSweep && disp.active && score >= 75;
+  if (h1.dir === 'غير كافٍ' || m15.dir === 'غير كافٍ') {
+    blockers.push('بيانات H1 أو M15 غير كافية لتأكيد الاتجاه الأعلى');
+  } else {
+    if (h1.dir !== 'NEUTRAL' && h1.dir !== dir && !isStrongReversal) {
+      blockers.push(`تعارض مع H1 (${h1.dir}) بدون دليل انعكاس قوي (CHOCH+Sweep+Displacement)`);
+    }
+    if (m15.dir !== 'NEUTRAL' && m15.dir !== dir && !isStrongReversal) {
+      blockers.push(`تعارض مع M15 (${m15.dir})`);
+    }
+  }
+  if (h4.dir !== 'غير كافٍ' && h4.dir !== 'NEUTRAL' && h4.dir !== dir) {
+    if (!isStrongReversal) {
+      blockers.push(`تعارض مع الاتجاه الأكبر H4 (${h4.dir}) بدون دليل انعكاس قوي`);
+    } else {
+      warnings.push(`إشارة عكس H4 (${h4.dir}) مدعومة بانعكاس قوي (CHOCH + Sweep + Displacement)`);
+    }
+  }
+
+  // Volatility spike gate (Section 8)
+  if (Number.isFinite(atrRatio) && atrRatio > 2.2) {
+    blockers.push(`تقلبات خطرة: ATR الحالي ${atrRatio.toFixed(2)}× أعلى من المعتاد`);
+  } else if (Number.isFinite(atrRatio) && atrRatio > 1.6) {
+    warnings.push(`تقلبات مرتفعة نسبياً (${atrRatio.toFixed(2)}× ATR)`);
+  }
+
+  // Structural SL sanity (NO silent clamping inside structure!)
+  const maxAllowedRisk = Math.max(entry * 0.005, safeAtr * 4.0);
+  if (!Number.isFinite(risk) || risk <= 0) {
+    blockers.push('مسافة وقف الخسارة غير صالحة');
+  } else if (risk > maxAllowedRisk) {
+    blockers.push(`وقف الخسارة الهيكلي واسع جداً (${fmtPrice(risk)}$ > الحد ${fmtPrice(maxAllowedRisk)}$) — تجنب الصفقة`);
+  }
+
+  // Min R:R gate (Section 8)
+  if (Number.isFinite(rr1) && rr1 < 1.5) {
+    blockers.push(`نسبة العائد للمخاطرة ضعيفة (TP1 R:R = ${rr1.toFixed(2)} < 1.50)`);
+  }
+
+  // Spread & MT5 divergence guards (Section 8)
+  if (Number.isFinite(spread) && spread > 0 && Number.isFinite(risk) && risk > 0) {
+    const spRatio = spread / risk;
+    if (spRatio > 0.25) blockers.push(`سبريد MT5 (${fmtPrice(spread)}$) يستهلك ${(spRatio * 100).toFixed(0)}% من المخاطرة (> 25%)`);
+    else if (spRatio > 0.15) warnings.push(`سبريد MT5 مرتفع نسبياً (${(spRatio * 100).toFixed(0)}% من مسافة SL)`);
+  }
+  if (Number.isFinite(mt5Price) && mt5Price > 0) {
+    const diff = Math.abs(mt5Price - entry);
+    const maxDiff = Math.max(3.0, safeAtr * 1.2);
+    if (diff > maxDiff) blockers.push(`فارق كبير بين MT5 (${fmtPrice(mt5Price)}) وSpot (${fmtPrice(entry)}): ${fmtPrice(diff)}$`);
+    else if (diff > 1.5) warnings.push(`فارق ملحوظ بين MT5 وSpot: ${fmtPrice(diff)}$`);
+  }
+
+  // Live spot vs candle close sanity
+  if (Number.isFinite(liveSpot) && liveSpot > 0) {
+    const spotDrift = Math.abs(liveSpot - lastClose);
+    if (spotDrift > Math.max(entry * 0.005, safeAtr * 3.0)) {
+      blockers.push(`انحراف غير طبيعي بين السعر المباشر (${fmtPrice(liveSpot)}) وآخر شمعة (${fmtPrice(lastClose)})`);
+    }
+  }
+
+  // Minimum evidence score gate
+  if (score < 65) blockers.push(`درجة التوافق ${score}/100 أقل من الحد الأدنى (65)`);
+
+  if (!ohlcAvailable) warnings.push('البيانات الحالية Close-only: FVG / Order Block / Displacement / Price Action معطلة بصدق.');
+  if (!volAvailable) warnings.push('لا يوجد Volume حقيقي في المصدر: VWAP غير متاح.');
+
+  const decision = (blockers.length === 0 && (dir === 'BUY' || dir === 'SELL')) ? dir : 'WAIT';
+
+  return {
+    dir,
+    decision,
+    score,
+    breakdown,
+    tags: [...new Set(tags)],
+    why,
+    blockers,
+    warnings,
+    regime,
+    entry,
+    lastClose,
+    sl,
+    tp1, tp2, tp3, tpSource,
+    risk, rr1, rr2, rr3,
+    indicators: { ema50, ema200, rsi14, vwap, atr14, atrIsTR: atrRes.isTrueRange, atrRatio },
+    mtf: { h4, h1, m15, m5 },
+    smc: {
+      struct: structM5,
+      sweep: sweepM5,
+      sweepM15,
+      fvg, ob, pd, disp, pa
+    },
+    caps: {
+      ohlcAvailable,
+      volAvailable,
+      rawInterval,
+      bars: m5Candles.length
+    },
+    isStrongReversal
+  };
+}
+
+/* ==================== Position Sizing & Risk Checks ==================== */
+function computePositionSize(profileData, entry, riskDist) {
+  if (!profileData || !profileData.confirmed) {
+    return { ok: false, label: '—', note: 'أكّد مواصفات حسابك واضغط حفظ أولاً — البوت لا يختلق مواصفات حساب.' };
+  }
+  const { balance, leverage, contract, minLot, step, maxLot, riskPct } = profileData;
+  if (!(balance > 0 && leverage >= 1 && contract > 0 && minLot > 0 && step > 0 && maxLot >= minLot && riskPct > 0)) {
+    return { ok: false, label: '—', note: 'قيم ملف الحساب غير صالحة.' };
+  }
+  if (!(riskDist > 0 && entry > 0)) {
+    return { ok: false, label: '—', note: 'مسافة المخاطرة غير متاحة لحساب اللوت.' };
+  }
+  const riskBudget = balance * riskPct;
+  const rawLots = riskBudget / (riskDist * contract);
+  let lots = Math.floor((rawLots + 1e-10) / step) * step;
+  if (lots > maxLot) lots = maxLot;
+  if (lots + 1e-9 < minLot) {
+    const minRiskUsd = minLot * riskDist * contract;
+    return {
+      ok: false,
+      label: `أقل من ${minLot} lot`,
+      marginReq: (minLot * contract * entry) / leverage,
+      note: `المخاطرة المسموحة ${fmt2(riskBudget)}$ أقل من مخاطرة أصغر لوت (${fmt2(minRiskUsd)}$ عند ${minLot} lot). تجنّب الدخول أو اختر إعداداً بوقف أصغر.`
+    };
+  }
+  const marginReq = (lots * contract * entry) / leverage;
+  const marginPct = (marginReq / balance) * 100;
+  let note = `حجم محسوب لمخاطرة ${fmt2(riskBudget)}$ (${(riskPct * 100).toFixed(2)}%) ووقف ${fmtPrice(riskDist)}$ / oz · عقد ${contract} oz · خطوة ${step}.`;
+  let marginWarn = false;
+  if (marginReq > balance) {
+    marginWarn = true;
+    note += ` تحذير حرج: الهامش المطلوب (${fmt2(marginReq)}$) يتجاوز رصيدك!`;
+  } else if (marginPct > 80) {
+    marginWarn = true;
+    note += ` تحذير: الهامش يستهلك ${marginPct.toFixed(0)}% من الرصيد.`;
+  }
+  return {
+    ok: !marginWarn,
+    lots,
+    label: `${lots.toFixed(3)} lot`,
+    marginReq,
+    marginPct,
+    marginWarn,
+    note
+  };
+}
+
+/* ==================== UI State & Storage ==================== */
+const profileIds = ['accountLogin','brokerName','brokerServer','accountBalance','leverage','contractSize','minLot','lotStep','maxLot','riskPercent'];
+let lastNotifKey = '';
+let lastSignalLogKey = '';
+let lastResultSummary = '';
+let manualCandles = null;
+let refreshBusy = false;
+
+function readProfile() {
+  const num = id => parseFinite($(id).value);
+  const confirmed = localStorage.getItem('goldai_v7_profile_confirmed') === '1';
+  return {
+    confirmed,
+    login: $('accountLogin').value.trim(),
+    broker: $('brokerName').value.trim(),
+    server: $('brokerServer').value.trim(),
+    balance: num('accountBalance'),
+    leverage: num('leverage'),
+    contract: num('contractSize'),
+    minLot: num('minLot'),
+    step: num('lotStep'),
+    maxLot: num('maxLot'),
+    riskPct: num('riskPercent') / 100
+  };
+}
+
+function renderProfileSummary() {
+  const p = readProfile();
+  if (p.confirmed && p.balance > 0 && p.riskPct > 0) {
+    const rb = p.balance * p.riskPct;
+    $('showRisk').textContent = '$' + fmt2(rb);
+    $('showDaily').textContent = '$' + fmt2(rb * 3);
+    $('profileDot').className = 'dot ok';
+    $('profileStatus').textContent = `ملف مؤكد محلياً · ${p.broker || 'Broker'} · ${p.server || 'Server غير محدد'}`;
+  } else {
+    $('showRisk').textContent = '—';
+    $('showDaily').textContent = '—';
+    $('profileDot').className = 'dot';
+    $('profileStatus').textContent = 'لم يتم تأكيد مواصفات الحساب بعد — لن نختلق رصيداً أو لوت افتراضي';
+  }
+}
+
+window.saveProfile = function () {
+  const p = readProfile();
+  if (!(p.balance > 0 && p.leverage >= 1 && p.contract > 0 && p.minLot > 0 && p.step > 0 && p.maxLot >= p.minLot && p.riskPct > 0 && p.riskPct <= 0.02)) {
+    alert('راجع القيم: يجب أن تكون جميع الأرقام موجبة، الحد الأقصى ≥ الحد الأدنى، ونسبة المخاطرة بين 0.1% و 2.0%.');
+    return;
+  }
+  const obj = {};
+  profileIds.forEach(id => obj[id] = $(id).value);
+  localStorage.setItem('goldai_v7_profile', JSON.stringify(obj));
+  localStorage.setItem('goldai_v7_profile_confirmed', '1');
+  renderProfileSummary();
+  refreshAll();
+};
+
+window.clearProfile = function () {
+  localStorage.removeItem('goldai_v7_profile');
+  localStorage.removeItem('goldai_v7_profile_confirmed');
+  profileIds.forEach(id => $(id).value = '');
+  $('lots').textContent = '—';
+  $('marginReq').textContent = '—';
+  $('lotnote').textContent = 'تم مسح ملف الحساب. أدخل بياناتك الجديدة واضغط حفظ.';
+  renderProfileSummary();
+};
+
+function loadProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('goldai_v7_profile') || 'null');
+    if (saved) profileIds.forEach(id => { if (saved[id] !== undefined) $(id).value = saved[id]; });
+  } catch {}
+  renderProfileSummary();
+  profileIds.forEach(id => $(id).addEventListener('input', renderProfileSummary));
+}
+
+const mt5PriceEl = () => $('mt5price');
+const spreadEl = () => $('mt5spread');
+const newsEl = () => $('newsblock');
+
+function readGuards() {
+  const mp = parseFinite(mt5PriceEl().value);
+  const sp = parseFinite(spreadEl().value);
+  return {
+    mt5Price: mp > 0 ? mp : null,
+    spread: sp >= 0 ? sp : null,
+    news: newsEl().checked
+  };
+}
+
+function saveGuards() {
+  localStorage.setItem('goldai_v7_mt5price', mt5PriceEl().value);
+  localStorage.setItem('goldai_v7_mt5spread', spreadEl().value);
+  localStorage.setItem('goldai_v7_newsblock', newsEl().checked ? '1' : '0');
+}
+
+function updatePriceCheckLabel() {
+  const g = readGuards();
+  const parts = [];
+  if (g.mt5Price !== null) parts.push('MT5: ' + fmtPrice(g.mt5Price));
+  if (g.spread !== null) parts.push('Spread: ' + fmtPrice(g.spread) + '$');
+  $('pricecheck').textContent = parts.length
+    ? parts.join(' · ') + ' — سيتم تفعيل فحص الفارق والتكلفة.'
+    : 'أدخل سعر XAUUSDm والسبريد من MT5 للتحقق من الانحراف والتكلفة.';
+  saveGuards();
+}
+
+function clearElChildren(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+function renderPills(container, items) {
+  clearElChildren(container);
+  for (const item of items) {
+    const span = document.createElement('span');
+    span.className = 'pill' + (item.cls ? ' ' + item.cls : '');
+    span.textContent = item.text;
+    container.appendChild(span);
+  }
+}
+
+function clearPanels(msg, label = 'NO DATA', regime = 'UNCLEAR') {
+  $('signal').textContent = label;
+  $('signal').className = 'signal wait';
+  $('regime').textContent = regime;
+  $('why').textContent = msg;
+  $('score').textContent = 'درجة توافق الأدلة: — / 100';
+  $('scorebar').style.width = '0%';
+  $('scorebar').className = '';
+  ['entry','sl','tp1','tp2','tp3','risk','rr1','rr23','lots','marginReq',
+   'tf4','tf1','tf15','tf5','tf4s','tf1s','tf15s','tf5s',
+   'structureStatus','sweepStatus','swingHigh','swingLow','fvgStatus','obStatus','pdStatus','paStatus',
+   'indEma50','indEma200','indRsi','indVwap','indAtr','indVolRatio'
+  ].forEach(id => { if ($(id)) { $(id).textContent = '—'; if (id.startsWith('tf') && id.length <= 4) $(id).className = ''; } });
+  $('mtfNote').textContent = msg;
+  $('zoneNote').textContent = msg;
+  $('indNote').textContent = msg;
+  $('checks').textContent = msg;
+  clearElChildren($('tags'));
+  clearElChildren($('blockers'));
+  clearElChildren($('warnings'));
+  clearElChildren($('breakdown'));
+  lastResultSummary = '';
+}
+
+/* ==================== History (XSS-safe DOM rendering) ==================== */
+function renderHistory() {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem('goldai_v7_history') || '[]'); } catch {}
+  const host = $('history');
+  clearElChildren(host);
+  if (!arr.length) {
+    host.textContent = 'لا توجد إشارات مسجلة بعد.';
+    return;
+  }
+  for (const x of arr) {
+    const row = document.createElement('div');
+    row.className = 'history';
+    const left = document.createElement('span');
+    left.className = x.dir === 'BUY' ? 'good' : (x.dir === 'SELL' ? 'bad' : '');
+    const b = document.createElement('b');
+    b.textContent = `${x.dir} (${x.score}/100)`;
+    left.appendChild(b);
+    left.appendChild(document.createTextNode(` · ${fmtPrice(Number(x.entry))} | SL ${fmtPrice(Number(x.sl))}`));
+    const right = document.createElement('span');
+    right.textContent = String(x.time || '');
+    row.appendChild(left);
+    row.appendChild(right);
+    host.appendChild(row);
+  }
+}
+
+function logSignal(res) {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem('goldai_v7_history') || '[]'); } catch {}
+  const key = `${res.decision}-${Math.round(res.entry * 100)}-${Math.floor(Date.now() / 300000)}`;
+  if (key === lastSignalLogKey) return;
+  lastSignalLogKey = key;
+  arr.unshift({
+    dir: res.decision,
+    entry: res.entry,
+    sl: res.sl,
+    tp1: res.tp1,
+    score: res.score,
+    time: new Date().toLocaleString('ar-TN')
+  });
+  localStorage.setItem('goldai_v7_history', JSON.stringify(arr.slice(0, 15)));
+  renderHistory();
+}
+
+window.clearHistory = function () {
+  localStorage.removeItem('goldai_v7_history');
+  lastSignalLogKey = '';
+  renderHistory();
+};
+
+function notifySafe(res) {
+  if (res.decision !== 'BUY' && res.decision !== 'SELL') return;
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const key = `${res.decision}-${Math.round(res.entry * 100)}-${Math.floor(Date.now() / 300000)}`;
+  if (key === lastNotifKey) return;
+  lastNotifKey = key;
+  try {
+    new Notification(`GOLD AI PRO V7 · ${res.decision} (${res.score}/100)`, {
+      body: `Entry ${fmtPrice(res.entry)} | SL ${fmtPrice(res.sl)} | TP1 ${fmtPrice(res.tp1)}`
+    });
+  } catch {}
+}
+
+window.enableAlerts = async function () {
+  if (!('Notification' in window)) {
+    alert('الإشعارات غير مدعومة في هذا المتصفح.');
+    return;
+  }
+  const p = await Notification.requestPermission();
+  $('notify').textContent = p === 'granted' ? 'التنبيهات مفعّلة' : 'تفعيل التنبيهات';
+};
+
+window.copySignalText = async function () {
+  if (!lastResultSummary) { alert('لا توجد إشارة حالية للنسخ.'); return; }
+  try {
+    await navigator.clipboard.writeText(lastResultSummary);
+    $('copySignal').textContent = 'تم النسخ';
+    setTimeout(() => $('copySignal').textContent = 'نسخ ملخص الإشارة', 1500);
+  } catch {
+    alert(lastResultSummary);
+  }
+};
+
+window.applyManualOhlc = function () {
+  try {
+    const parsed = parseManualInput($('manualOhlc').value);
+    if (parsed.length < 40) {
+      alert(`تم قراءة ${parsed.length} شمعة فقط — نحتاج 40 شمعة على الأقل.`);
+      return;
+    }
+    manualCandles = parsed;
+    refreshAll();
+  } catch (e) {
+    alert('خطأ في قراءة البيانات اليدوية: ' + (e.message || e));
+  }
+};
+
+window.clearManualOhlc = function () {
+  manualCandles = null;
+  $('manualOhlc').value = '';
+  refreshAll();
+};
+
+/* ==================== Networking & Feed Selection ==================== */
+async function getJSON(url, ms = 10000) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { cache: 'no-store', signal: c.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+function pickGoldApiPrice(d) {
+  const v = parseFinite(d?.price ?? d?.ask ?? d?.bid ?? d?.value ?? d?.data?.price ?? d?.result?.price);
+  return v > 0 ? v : null;
+}
+
+function selectBestCandleFeed(candidates) {
+  const valid = candidates.filter(c => c.rows && c.rows.length >= 40);
+  if (!valid.length) return null;
+  return valid.sort((a, b) => {
+    const aLast = a.rows[a.rows.length - 1].t;
+    const bLast = b.rows[b.rows.length - 1].t;
+    const aFresh = (Date.now() - aLast) < 15 * 60 * 1000 ? 1 : 0;
+    const bFresh = (Date.now() - bLast) < 15 * 60 * 1000 ? 1 : 0;
+    if (aFresh !== bFresh) return bFresh - aFresh;
+    const aOhlc = hasFullOHLC(a.rows) ? 1 : 0;
+    const bOhlc = hasFullOHLC(b.rows) ? 1 : 0;
+    if (aOhlc !== bOhlc) return bOhlc - aOhlc;
+    const aVol = hasUsableVolume(a.rows) ? 1 : 0;
+    const bVol = hasUsableVolume(b.rows) ? 1 : 0;
+    if (aVol !== bVol) return bVol - aVol;
+    return b.rows.length - a.rows.length;
+  })[0];
+}
+
+/* ==================== Main Refresh & Render ==================== */
+function renderAnalysis(res, quoteFresh, sourceLabel) {
+  const finalDecision = quoteFresh ? res.decision : 'WAIT';
+  const blockers = [...res.blockers];
+  if (!quoteFresh) blockers.unshift('البيانات قديمة أو وقتها غير مؤكد — يُمنع إصدار إشارة تنفيذية');
+
+  $('signal').textContent = finalDecision;
+  $('signal').className = 'signal ' + (finalDecision === 'BUY' ? 'buy' : finalDecision === 'SELL' ? 'sell' : 'wait');
+  $('regime').textContent = res.regime;
+
+  const strengthLabel = res.score >= 75 ? 'توافق قوي' : res.score >= 65 ? 'توافق متوسط' : 'توافق ضعيف';
+  $('score').textContent = `درجة توافق الأدلة: ${res.score} / 100 (ليست نسبة ربح) · ${strengthLabel}`;
+  $('scorebar').style.width = `${clamp(res.score, 0, 100)}%`;
+  $('scorebar').className = finalDecision === 'BUY' ? 'buy' : finalDecision === 'SELL' ? 'sell' : '';
+
+  $('why').textContent = finalDecision === 'WAIT'
+    ? `تم الإبقاء على WAIT (${blockers.length} عائق/فلتر).`
+    : `تم تأكيد توافق ${finalDecision} عبر الهيكل والسيولة والمناطق (${res.isStrongReversal ? 'انعكاس قوي' : 'استمرار/توافق'}).`;
+
+  renderPills($('tags'), res.tags.map(t => ({ text: t, cls: 'ok' })));
+
+  // Blockers & Warnings
+  const bHost = $('blockers');
+  clearElChildren(bHost);
+  if (blockers.length) {
+    const box = document.createElement('div');
+    box.className = 'blocker-box';
+    const title = document.createElement('b');
+    title.textContent = 'أسباب منع الدخول (WAIT Gates):';
+    box.appendChild(title);
+    const ul = document.createElement('ul');
+    for (const msg of blockers) {
+      const li = document.createElement('li');
+      li.textContent = msg;
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    bHost.appendChild(box);
+  }
+
+  const wHost = $('warnings');
+  clearElChildren(wHost);
+  if (res.warnings.length) {
+    const box = document.createElement('div');
+    box.className = 'warn-box';
+    const title = document.createElement('b');
+    title.textContent = 'تنبيهات جودة البيانات / المخاطر:';
+    box.appendChild(title);
+    const ul = document.createElement('ul');
+    for (const msg of res.warnings) {
+      const li = document.createElement('li');
+      li.textContent = msg;
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    wHost.appendChild(box);
+  }
+
+  // Score breakdown
+  const bdHost = $('breakdown');
+  clearElChildren(bdHost);
+  for (const item of res.breakdown) {
+    const row = document.createElement('div');
+    row.className = 'brow';
+    const lbl = document.createElement('span');
+    lbl.textContent = `${item.label} — ${item.detail}`;
+    const pts = document.createElement('span');
+    pts.className = 'pts ' + (item.pts > 0 ? 'good' : 'muted');
+    pts.textContent = `${item.pts}/${item.maxPts}`;
+    row.appendChild(lbl);
+    row.appendChild(pts);
+    bdHost.appendChild(row);
+  }
+
+  // Capabilities pills
+  renderPills($('capabilities'), [
+    { text: res.caps.ohlcAvailable ? 'OHLC: نعم' : 'OHLC: Close-only', cls: res.caps.ohlcAvailable ? 'ok' : 'warn' },
+    { text: res.caps.volAvailable ? 'Volume: متاح' : 'Volume: غير متاح', cls: res.caps.volAvailable ? 'ok' : 'warn' },
+    { text: `Bars: ${res.caps.bars}`, cls: res.caps.bars >= 200 ? 'ok' : 'warn' },
+    { text: res.caps.rawInterval ? `Interval: ~${Math.round(res.caps.rawInterval)}m` : 'Interval: غير محدد', cls: '' },
+    { text: sourceLabel, cls: '' }
+  ]);
+
+  // Levels
+  $('entry').textContent = fmtPrice(res.entry);
+  $('sl').textContent = fmtPrice(res.sl);
+  $('tp1').textContent = fmtPrice(res.tp1);
+  $('tp2').textContent = fmtPrice(res.tp2);
+  $('tp3').textContent = fmtPrice(res.tp3);
+  $('risk').textContent = Number.isFinite(res.risk) ? `${fmtPrice(res.risk)} $` : '—';
+  $('rr1').textContent = Number.isFinite(res.rr1) ? `1:${res.rr1.toFixed(2)}` : '—';
+  $('rr23').textContent = (Number.isFinite(res.rr2) && Number.isFinite(res.rr3)) ? `1:${res.rr2.toFixed(2)} / 1:${res.rr3.toFixed(2)}` : '—';
+  $('levelsNote').textContent = `الأهداف: ${res.tpSource} · آخر إغلاق شمعة: ${fmtPrice(res.lastClose)} · مرجع الدخول: ${fmtPrice(res.entry)}.`;
+
+  // MTF
+  const setTf = (id, sId, tf) => {
+    const el = $(id);
+    el.textContent = `${tf.dir} · ${tf.count} bars`;
+    el.className = tf.dir === 'BUY' ? 'tfup' : tf.dir === 'SELL' ? 'tfdn' : 'tfneutral';
+    const eState = Number.isFinite(tf.ema50) && Number.isFinite(tf.ema200) ? `EMA50/200` : Number.isFinite(tf.ema50) ? `EMA50 فقط` : 'EMA غير كافٍ';
+    const sState = tf.struct ? (tf.struct.event !== 'NONE' ? `${tf.struct.event} ${tf.struct.eventDir}` : tf.struct.sequenceLabel) : '—';
+    $(sId).textContent = `${sState} · ${eState}`;
+  };
+  setTf('tf4', 'tf4s', res.mtf.h4);
+  setTf('tf1', 'tf1s', res.mtf.h1);
+  setTf('tf15', 'tf15s', res.mtf.m15);
+  setTf('tf5', 'tf5s', res.mtf.m5);
+  $('mtfNote').textContent = `القرار النهائي: ${finalDecision} · اتجاه التحليل المرشّح: ${res.dir}.`;
+
+  // SMC / ICT / PA
+  const smc = res.smc;
+  $('structureStatus').textContent = smc.struct.event !== 'NONE'
+    ? `${smc.struct.event} (${smc.struct.eventDir}) · ${smc.struct.sequenceLabel}`
+    : `${smc.struct.priorTrend} · ${smc.struct.sequenceLabel}`;
+  $('sweepStatus').textContent = smc.sweep.buy
+    ? `BULLISH SWEEP @ ${fmtPrice(smc.sweep.buyLevel)}`
+    : smc.sweep.sell
+      ? `BEARISH SWEEP @ ${fmtPrice(smc.sweep.sellLevel)}`
+      : `لا يوجد (${smc.sweep.mode === 'OHLC_WICK' ? 'OHLC' : 'Close-only'})`;
+  $('swingHigh').textContent = (smc.struct.lastHi ? fmtPrice(smc.struct.lastHi.p) : '—') + (smc.struct.eqh ? ` · EQH ${fmtPrice(smc.struct.eqh.p)}` : '');
+  $('swingLow').textContent = (smc.struct.lastLo ? fmtPrice(smc.struct.lastLo.p) : '—') + (smc.struct.eql ? ` · EQL ${fmtPrice(smc.struct.eql.p)}` : '');
+  $('fvgStatus').textContent = smc.fvg
+    ? `${smc.fvg.type} (${fmtPrice(smc.fvg.low)}–${fmtPrice(smc.fvg.high)})${smc.fvg.retesting ? ' · RETEST' : ''}`
+    : (res.caps.ohlcAvailable ? 'لا توجد FVG غير مغطاة' : 'غير متاح (Close-only)');
+  $('obStatus').textContent = smc.ob
+    ? `${smc.ob.type} (${fmtPrice(smc.ob.low)}–${fmtPrice(smc.ob.high)})${smc.ob.retesting ? ' · RETEST' : ''}`
+    : (res.caps.ohlcAvailable ? 'لا يوجد OB غير مغطى' : 'غير متاح (Close-only)');
+  $('pdStatus').textContent = smc.pd.valid
+    ? `${smc.pd.zone} (${smc.pd.pct.toFixed(1)}%)${smc.pd.inOTE ? ' · OTE' : ''}`
+    : '—';
+  $('paStatus').textContent = smc.disp.active
+    ? `Displacement ${smc.disp.ratio.toFixed(2)}×ATR · ${smc.pa.pattern}`
+    : smc.pa.pattern;
+  $('zoneNote').textContent = res.caps.ohlcAvailable
+    ? 'تم حساب SMC/ICT من شموع OHLC حقيقية.'
+    : 'تحذير: البيانات Close-only — لا يمكن اكتشاف الذيول أو FVG/OB/PA الحقيقية.';
+
+  // Indicators
+  const ind = res.indicators;
+  $('indEma50').textContent = Number.isFinite(ind.ema50) ? fmtPrice(ind.ema50) : 'غير كافٍ (<50)';
+  $('indEma200').textContent = Number.isFinite(ind.ema200) ? fmtPrice(ind.ema200) : 'غير كافٍ (<200)';
+  $('indRsi').textContent = Number.isFinite(ind.rsi14) ? ind.rsi14.toFixed(1) : 'غير كافٍ';
+  $('indVwap').textContent = ind.vwap.available ? fmtPrice(ind.vwap.value) : 'غير متاح (بلا Volume)';
+  $('indAtr').textContent = Number.isFinite(ind.atr14) ? `${fmtPrice(ind.atr14)}${ind.atrIsTR ? ' (TR)' : ' (C2C)'}` : '—';
+  $('indVolRatio').textContent = Number.isFinite(ind.atrRatio) ? `${ind.atrRatio.toFixed(2)}×` : '—';
+  $('indNote').textContent = ind.atrIsTR
+    ? 'ATR محسوب بـ True Range الحقيقي · RSI بطريقة Wilder.'
+    : 'ATR تقريبي من Close-to-Close (لأن المصدر لا يرسل High/Low).';
+
+  // Risk & Position Sizing
+  const prof = readProfile();
+  const pos = computePositionSize(prof, res.entry, res.risk);
+  $('lots').textContent = pos.label;
+  $('marginReq').textContent = Number.isFinite(pos.marginReq) ? `$${fmt2(pos.marginReq)}` : '—';
+  $('lotnote').textContent = pos.note;
+
+  // Explanation summary
+  $('checks').textContent = res.why.join(' · ');
+
+  // Printable summary for copy button
+  lastResultSummary = [
+    `GOLD AI PRO V7 · ${finalDecision} · ${res.regime}`,
+    `Score: ${res.score}/100 (evidence, NOT win rate)`,
+    `Entry: ${fmtPrice(res.entry)} | SL: ${fmtPrice(res.sl)} | Risk: ${fmtPrice(res.risk)}$`,
+    `TP1: ${fmtPrice(res.tp1)} (${Number.isFinite(res.rr1) ? '1:' + res.rr1.toFixed(2) : '—'}) | TP2: ${fmtPrice(res.tp2)} | TP3: ${fmtPrice(res.tp3)}`,
+    `Position Size: ${pos.label}`,
+    `Reasons: ${res.why.join(' | ')}`,
+    blockers.length ? `Blockers: ${blockers.join(' | ')}` : 'All quality gates passed.'
+  ].join('\n');
+
+  if (finalDecision === 'BUY' || finalDecision === 'SELL') {
+    const loggedRes = { ...res, decision: finalDecision };
+    logSignal(loggedRes);
+    notifySafe(loggedRes);
+  }
+}
+
+async function refreshAll() {
+  if (refreshBusy) return;
+  const guard = readGuards();
+  if (guard.news) {
+    $('dot').className = 'dot bad';
+    $('feed').textContent = 'الإشارات موقوفة يدوياً بسبب الأخبار';
+    clearPanels('فلتر الأخبار مفعّل يدوياً — تم إيقاف توليد الإشارات لحماية رأس المال.', 'PAUSED', 'NEWS GUARD');
+    return;
+  }
+
+  refreshBusy = true;
+  const btn = $('refresh');
+  btn.disabled = true;
+  $('dot').className = 'dot';
+  $('feed').textContent = manualCandles ? 'جاري تحليل شموع OHLC اليدوية…' : 'جاري جلب الأسعار والشموع من المصادر…';
+
+  try {
+    let selectedRows, quoteFresh, price, priceSource, compareText, shownStampMs = null;
+    let h1Override = null, h4Override = null;
+
+    if (manualCandles) {
+      selectedRows = manualCandles;
+      price = selectedRows[selectedRows.length - 1].c;
+      priceSource = 'Manual OHLC Import';
+      shownStampMs = selectedRows[selectedRows.length - 1].t;
+      quoteFresh = true; // User explicitly imported candles for analysis
+      compareText = `بيانات يدوية: ${selectedRows.length} شمعة (تحليل أوفلاين — ليس بثاً مباشراً)`;
+    } else {
+      const settled = await Promise.allSettled([
+        getJSON('https://xaus.com/api/v1/spot?compact=1'),
+        getJSON('https://xaus.com/api/v1/intraday?symbol=xau&hours=48'),
+        getJSON('https://xaus.com/api/v1/chart?symbol=xau&range=5d&interval=5m'),
+        getJSON('https://api.gold-api.com/price/XAU'),
+        getJSON('https://xaus.com/api/v1/chart?symbol=xau&range=1mo&interval=1h'),
+        getJSON('https://xaus.com/api/v1/chart?symbol=xau&range=3mo&interval=4h')
+      ]);
+
+      const spot = settled[0].status === 'fulfilled' ? settled[0].value : null;
+      const intr = settled[1].status === 'fulfilled' ? settled[1].value : null;
+      const chart5m = settled[2].status === 'fulfilled' ? settled[2].value : null;
+      const alt = settled[3].status === 'fulfilled' ? settled[3].value : null;
+      const chart1h = settled[4].status === 'fulfilled' ? settled[4].value : null;
+      const chart4h = settled[5].status === 'fulfilled' ? settled[5].value : null;
+
+      const intrRows = normalizeRows(intr);
+      const chart5Rows = normalizeRows(chart5m);
+      h1Override = normalizeRows(chart1h);
+      h4Override = normalizeRows(chart4h);
+
+      const best = selectBestCandleFeed([
+        { name: 'XAUS Chart 5m', rows: chart5Rows },
+        { name: 'XAUS Intraday', rows: intrRows }
+      ]);
+
+      const xaPrice = parseFinite(spot?.spot_usd_oz);
+      const altPrice = pickGoldApiPrice(alt);
+      const xaStampMs = normalizeTimestamp(spot?.price_as_of || spot?.updated_at || '');
+      const xaAge = parseFinite(spot?.data_state?.age_seconds ?? (xaStampMs !== null ? (Date.now() - xaStampMs) / 1000 : NaN));
+      const xaFresh = xaPrice > 0 && spot?.data_state?.status === 'fresh' && Number.isFinite(xaAge) && xaAge >= 0 && xaAge < 300 && !spot?.stale;
+
+      const altStampMs = normalizeTimestamp(alt?.updatedAt || alt?.updated_at || alt?.timestamp || alt?.time || '');
+      const altAge = altStampMs !== null ? (Date.now() - altStampMs) / 1000 : NaN;
+      const altFresh = altPrice !== null && Number.isFinite(altAge) && altAge >= 0 && altAge < 300;
+
+      if (xaFresh) {
+        price = xaPrice; priceSource = 'XAUS Spot (fresh)'; shownStampMs = xaStampMs;
+      } else if (altFresh) {
+        price = altPrice; priceSource = 'Gold-API (fresh fallback)'; shownStampMs = altStampMs;
+      } else if (xaPrice > 0) {
+        price = xaPrice; priceSource = 'XAUS Spot (stale/uncertain)'; shownStampMs = xaStampMs;
+      } else if (altPrice !== null) {
+        price = altPrice; priceSource = 'Gold-API (time unverified)'; shownStampMs = altStampMs;
+      } else if (best) {
+        price = best.rows[best.rows.length - 1].c; priceSource = 'Last Close (' + best.name + ')'; shownStampMs = best.rows[best.rows.length - 1].t;
+      } else {
+        price = null; priceSource = '';
+      }
+
+      if (!best || !price) {
+        const ok = x => x ? 'وصل' : 'فشل/محجوب';
+        throw new Error(`بيانات غير كافية (نحتاج 40 شمعة على الأقل). XAUS: ${ok(spot)} · Intraday: ${intrRows.length} · Chart5m: ${chart5Rows.length} · Gold-API: ${ok(alt)}. إذا فتحت الملف بصيغة file:// جرّب استضافة HTTPS أو استيراد OHLC يدوياً.`);
+      }
+
+      selectedRows = best.rows;
+      const candleAge = (Date.now() - selectedRows[selectedRows.length - 1].t) / 1000;
+      const candlesFresh = candleAge >= 0 && candleAge < 900;
+      quoteFresh = (xaFresh || altFresh) && candlesFresh;
+
+      compareText = `XAUS: ${xaPrice > 0 ? fmtPrice(xaPrice) : 'غير متاح'} · Gold-API: ${altPrice !== null ? fmtPrice(altPrice) : 'غير متاح'}`;
+      if (xaPrice > 0 && altPrice !== null) compareText += ` · الفرق: ${fmtPrice(Math.abs(xaPrice - altPrice))}$`;
+      compareText += ` · الشموع: ${best.name} (${selectedRows.length})`;
+      if (h1Override.length >= 20) compareText += ` · H1:${h1Override.length}`;
+      if (h4Override.length >= 20) compareText += ` · H4:${h4Override.length}`;
+      priceSource = `${priceSource} · ${best.name}`;
+    }
+
+    $('price').textContent = fmtPrice(price);
+    $('updated').textContent = `آخر تحديث: ${shownStampMs !== null ? new Date(shownStampMs).toLocaleString('ar-TN') : 'غير متاح'} · ${priceSource}`;
+    $('dot').className = 'dot ' + (quoteFresh ? 'ok' : '');
+    $('feed').textContent = manualCandles
+      ? 'تحليل شموع OHLC مستوردة يدوياً (ليست سعراً مباشراً)'
+      : (quoteFresh ? 'البيانات حديثة — ليست سعر تنفيذ Exness' : 'البيانات متأخرة أو غير مؤكدة — وضع مراقبة (WAIT)');
+    $('sourceCompare').textContent = compareText;
+
+    const result = analyzeMarket(selectedRows, {
+      liveSpot: manualCandles ? null : price,
+      spread: guard.spread,
+      mt5Price: guard.mt5Price,
+      candlesH1Override: h1Override,
+      candlesH4Override: h4Override
+    });
+
+    renderAnalysis(result, quoteFresh, manualCandles ? 'Manual OHLC' : 'Public Feed');
+  } catch (e) {
+    $('dot').className = 'dot bad';
+    $('feed').textContent = 'تعذر الحصول على بيانات كافية';
+    $('sourceCompare').textContent = e.message || 'تعذر الاتصال بالمصادر';
+    clearPanels((e.message || 'مشكلة اتصال') + ' — لا يصنع البوت إشارات عشوائية بدون بيانات حقيقية.', 'NO DATA', 'UNCLEAR');
+  } finally {
+    btn.disabled = false;
+    refreshBusy = false;
+  }
+}
+window.refreshAll = refreshAll;
+
+/* Expose engine for automated verification when loaded in CommonJS/Node */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    parseFinite, normalizeTimestamp, normalizeRows, resampleOHLC,
+    emaSeries, emaLast, rsiWilder, atrSeries, sessionVWAP,
+    findSwings, analyzeStructure, detectLiquiditySweep,
+    detectUnmitigatedFVG, detectOrderBlock, detectDisplacement,
+    detectPriceAction, calcPremiumDiscountOTE, analyzeMarket,
+    computePositionSize, notifySafe
+  };
+}
+
+/* ==================== Boot ==================== */
+try {
+  mt5PriceEl().value = localStorage.getItem('goldai_v7_mt5price') || '';
+  spreadEl().value = localStorage.getItem('goldai_v7_mt5spread') || '';
+  newsEl().checked = localStorage.getItem('goldai_v7_newsblock') === '1';
+} catch {}
+mt5PriceEl().addEventListener('input', updatePriceCheckLabel);
+spreadEl().addEventListener('input', updatePriceCheckLabel);
+newsEl().addEventListener('change', () => {
+  updatePriceCheckLabel();
+  if (newsEl().checked) refreshAll();
+});
+
+loadProfile();
+updatePriceCheckLabel();
+renderHistory();
+refreshAll();
+setInterval(() => {
+  if (document.hidden || newsEl().checked || manualCandles) return;
+  refreshAll();
+}, 60000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !newsEl().checked && !manualCandles) refreshAll();
+});
+})();
+</script>
+</body>
+</html>
