@@ -1,0 +1,37 @@
+name: gold-alerts
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "1 = send a test message"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: gold-alerts
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run bot
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TEST: ${{ github.event.inputs.test }}
+        run: node bot.js
+      - name: Save state
+        run: |
+          if [ -n "$(git status --porcelain last_alert.json)" ]; then
+            git config user.name "bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add last_alert.json
+            git commit -m "state"
+            git push
+          fi
